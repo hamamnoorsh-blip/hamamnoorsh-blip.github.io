@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamam Tech — تعلّم البرمجة من الصفر | دروس في HTML وCSS وSQL</title>
+<meta name="description" content="تعلّم البرمجة من الصفر بأسلوب عملي ومبسّط: أساسيات البرمجة، SQL، HTML، CSS وجافاسكربت. دروس ومقالات مجانية لمن يتعلّم بنفسه.">
+<meta name="keywords" content="تعلم البرمجة, أساسيات البرمجة, دورة HTML, دورة CSS, تعلم SQL, برمجة للمبتدئين">
+<meta name="author" content="Hamam Tech">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hamamnoorsh-blip.github.io/">
+
+<!-- Open Graph (Facebook / WhatsApp / Telegram previews) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="Hamam Tech — تعلّم البرمجة من الصفر">
+<meta property="og:description" content="دروس ومقالات مبسّطة في أساسيات البرمجة، SQL، HTML، CSS وجافاسكربت — خطوة بخطوة، بدون تعقيد.">
+<meta property="og:url" content="https://hamamnoorsh-blip.github.io/">
+<meta property="og:site_name" content="Hamam Tech">
+<meta property="og:image" content="https://hamamnoorsh-blip.github.io/cover.jpg">
+
+<!-- Twitter/X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hamam Tech — تعلّم البرمجة من الصفر">
+<meta name="twitter:description" content="دروس ومقالات مبسّطة في أساسيات البرمجة، SQL، HTML، CSS وجافاسكربت.">
+<meta name="twitter:image" content="https://hamamnoorsh-blip.github.io/cover.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Structured data: helps Google show a rich result with a search box -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Hamam Tech",
+  "url": "https://hamamnoorsh-blip.github.io/",
+  "description": "تعلّم البرمجة من الصفر: أساسيات البرمجة، SQL، HTML، CSS وجافاسكربت.",
+  "inLanguage": "ar",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://hamamnoorsh-blip.github.io/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg: #0f1115;
+    --bg-raised: #171a21;
+    --bg-card: #1b1e26;
+    --line: #2a2e38;
+    --text: #e8e9ec;
+    --muted: #8b93a7;
+    --amber: #e3b341;
+    --cyan: #5fd0dc;
+    --green: #7ec88f;
+    --pink: #d98b9c;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Cairo', sans-serif;
+    line-height:1.7;
+  }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  /* Skip link for accessibility */
+  .skip-link{
+    position:absolute; right:-999px; top:0; background:var(--amber); color:#000;
+    padding:10px 16px; z-index:200; border-radius:0 0 8px 8px;
+  }
+  .skip-link:focus{ right:12px; }
+
+  :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; }
+
+  /* ===== Header ===== */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(15,17,21,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    max-width:1180px; margin:0 auto; padding:14px 20px;
+    gap:16px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:800; font-size:1.15rem; letter-spacing:.5px;
+    white-space:nowrap;
+  }
+  .logo .prompt{ color:var(--green); }
+  .logo .cursor{
+    display:inline-block; width:9px; height:1.1em; background:var(--amber);
+    animation:blink 1.1s step-end infinite; margin-inline-start:2px;
+    transform:translateY(2px);
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .nav-toggle{
+    display:none; background:none; border:1px solid var(--line); color:var(--text);
+    font-size:1.2rem; padding:6px 12px; border-radius:8px; cursor:pointer;
+  }
+
+  .primary-nav{ display:flex; }
+  .tabs{
+    display:flex; gap:4px; list-style:none; flex-wrap:wrap;
+  }
+  .tabs a{
+    display:block; padding:9px 14px; border-radius:8px 8px 0 0;
+    font-family:'JetBrains Mono', monospace; font-size:.85rem;
+    color:var(--muted); border-bottom:2px solid transparent;
+    transition:.15s ease;
+  }
+  .tabs a:hover{ color:var(--text); background:var(--bg-raised); }
+  .tabs a.active{ color:var(--amber); border-bottom-color:var(--amber); background:var(--bg-raised); }
+
+  .search-mini{
+    display:flex; align-items:center; gap:8px;
+    border:1px solid var(--line); border-radius:8px; padding:6px 12px;
+    background:var(--bg-raised); min-width:190px;
+  }
+  .search-mini input{
+    background:none; border:none; color:var(--text); font-family:'JetBrains Mono',monospace;
+    font-size:.82rem; width:100%; outline:none;
+  }
+  .search-mini input::placeholder{ color:var(--muted); }
+  .search-mini .k{ color:var(--muted); font-size:.75rem; border:1px solid var(--line); padding:1px 6px; border-radius:4px; }
+
+  /* ===== Hero: terminal window ===== */
+  .hero{
+    max-width:1180px; margin:48px auto 20px; padding:0 20px;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;
+  }
+  .hero h1{
+    font-size:2.1rem; font-weight:800; line-height:1.4; margin-bottom:14px;
+  }
+  .hero h1 span{ color:var(--amber); }
+  .hero p{ color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom:24px; }
+  .hero .cta-row{ display:flex; gap:12px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 20px; border-radius:8px; font-weight:700; font-size:.95rem;
+    transition:.15s ease; border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--amber); color:#111; }
+  .btn-primary:hover{ background:#f0c561; }
+  .btn-ghost{ border-color:var(--line); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--amber); color:var(--amber); }
+
+  .terminal{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:0 20px 60px -20px rgba(0,0,0,.6);
+  }
+  .terminal .bar{
+    display:flex; align-items:center; gap:8px; padding:10px 14px;
+    background:var(--bg-raised); border-bottom:1px solid var(--line);
+  }
+  .terminal .dot{ width:11px; height:11px; border-radius:50%; }
+  .dot.r{ background:#e0605a; } .dot.y{ background:#e3b341; } .dot.g{ background:#7ec88f; }
+  .terminal .title{ margin-inline-start:auto; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
+  .terminal .body{ padding:20px; font-family:'JetBrains Mono', monospace; font-size:.86rem; direction:ltr; text-align:left; min-height:190px; }
+  .terminal .line{ margin-bottom:8px; white-space:pre-wrap; }
+  .terminal .c1{ color:var(--cyan); }
+  .terminal .c2{ color:var(--green); }
+  .terminal .c3{ color:var(--amber); }
+  .terminal .muted{ color:var(--muted); }
+  #typed-out::after{
+    content:''; display:inline-block; width:7px; height:1em; background:var(--amber);
+    animation:blink 1s step-end infinite; vertical-align:text-bottom; margin-inline-start:2px;
+  }
+
+  /* ===== Breadcrumb ===== */
+  .crumb{
+    max-width:1180px; margin:8px auto 0; padding:0 20px;
+    color:var(--muted); font-size:.85rem; display:flex; gap:6px; align-items:center;
+  }
+  .crumb a:hover{ color:var(--amber); }
+
+  /* ===== Category rail ===== */
+  .section{ max-width:1180px; margin:60px auto; padding:0 20px; }
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:22px; }
+  .section-head h2{ font-size:1.35rem; font-weight:800; }
+  .section-head .eyebrow{
+    font-family:'JetBrains Mono', monospace; color:var(--amber); font-size:.75rem;
+    display:block; margin-bottom:6px; letter-spacing:1px;
+  }
+  .section-head .see-all{ color:var(--muted); font-size:.85rem; }
+  .section-head .see-all:hover{ color:var(--amber); }
+
+  .cat-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;
+  }
+  .cat-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; transition:.15s ease; position:relative; overflow:hidden;
+  }
+  .cat-card:hover{ transform:translateY(-3px); border-color:var(--amber); }
+  .cat-card .tag{
+    font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--muted);
+    display:block; margin-bottom:10px;
+  }
+  .cat-card h3{ font-size:1.05rem; margin-bottom:6px; }
+  .cat-card p{ color:var(--muted); font-size:.85rem; }
+  .cat-card .bar-accent{ position:absolute; inset-inline-start:0; top:0; bottom:0; width:3px; }
+
+  /* ===== Article list ===== */
+  .article-list{ display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+  .article-row{
+    background:var(--bg-card); display:grid; grid-template-columns:90px 1fr auto; gap:18px; align-items:center;
+    padding:18px 20px; transition:.15s ease;
+  }
+  .article-row:hover{ background:var(--bg-raised); }
+  .article-row .idx{ font-family:'JetBrains Mono',monospace; color:var(--muted); font-size:.8rem; }
+  .article-row h4{ font-size:1rem; margin-bottom:4px; }
+  .article-row .meta{ color:var(--muted); font-size:.8rem; font-family:'JetBrains Mono',monospace; }
+  .pill{
+    font-family:'JetBrains Mono',monospace; font-size:.7rem; padding:4px 10px;
+    border-radius:20px; border:1px solid var(--line); color:var(--muted); white-space:nowrap;
+  }
+
+  /* ===== Search block ===== */
+  .search-block{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; display:flex; gap:14px; align-items:center;
+  }
+  .search-block .prompt-sign{ color:var(--green); font-family:'JetBrains Mono',monospace; font-weight:700; }
+  .search-block input{
+    flex:1; background:var(--bg-raised); border:1px solid var(--line); border-radius:8px;
+    padding:12px 14px; color:var(--text); font-family:'JetBrains Mono',monospace; font-size:.9rem;
+  }
+  .search-block button{
+    background:var(--amber); color:#111; border:none; border-radius:8px; padding:12px 22px;
+    font-weight:800; cursor:pointer; font-size:.9rem;
+  }
+
+  footer{
+    border-top:1px solid var(--line); margin-top:80px; padding:36px 20px;
+    color:var(--muted); font-size:.85rem;
+  }
+  footer .in{ max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  footer a:hover{ color:var(--amber); }
+
+  @media (max-width: 900px){
+    .hero{ grid-template-columns:1fr; }
+    .cat-grid{ grid-template-columns:repeat(2, 1fr); }
+    .primary-nav{ display:none; position:absolute; inset-inline:0; top:100%; background:var(--bg); border-bottom:1px solid var(--line); flex-direction:column; padding:10px 20px; }
+    .primary-nav.open{ display:flex; }
+    .tabs{ flex-direction:column; width:100%; }
+    .tabs a{ border-radius:8px; }
+    .nav-toggle{ display:inline-block; }
+    .search-mini{ display:none; }
+  }
+  @media (max-width: 620px){
+    .cat-grid{ grid-template-columns:1fr; }
+    .article-row{ grid-template-columns:1fr; }
+    .article-row .idx{ display:none; }
+    .hero h1{ font-size:1.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001s !important; animation-iteration-count:1 !important; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">تخطّي إلى المحتوى</a>
+
+<header>
+  <div class="topbar">
+    <div class="logo">
+      <span class="prompt">~$</span>
+      <span>Hamam<span style="color:var(--amber)">Tech</span></span>
+      <span class="cursor"></span>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">☰ القائمة</button>
+
+    <nav class="primary-nav" id="primaryNav">
+      <ul class="tabs">
+        <li><a href="#" class="active">الرئيسية</a></li>
+        <li><a href="#categories">أساسيات البرمجة</a></li>
+        <li><a href="#categories">SQL</a></li>
+        <li><a href="#categories">HTML</a></li>
+        <li><a href="#categories">CSS</a></li>
+        <li><a href="#categories">JavaScript</a></li>
+        <li><a href="#articles">المقالات</a></li>
+      </ul>
+    </nav>
+
+    <div class="search-mini" role="search">
+      <span class="mono muted">/</span>
+      <input type="text" placeholder="ابحث عن مقال..." aria-label="بحث">
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <p class="crumb">
+    <a href="#">🏠 الرئيسية</a> <span>›</span> <a href="#">المقالات</a> <span>›</span> <span style="color:var(--text)">الطريق الصحيح لتعلم البرمجة</span>
+  </p>
+
+  <section class="hero">
+    <div>
+      <h1>تعلّم البرمجة من الصفر… <span>بأسلوب عملي مباشر</span></h1>
+      <p>دروس ومقالات مبسّطة في أساسيات البرمجة، SQL، HTML، CSS وجافاسكربت — مكتوبة لمن يتعلّم بنفسه، خطوة بخطوة، بدون تعقيد.</p>
+      <div class="cta-row">
+        <a href="#categories" class="btn btn-primary">ابدأ التعلّم الآن</a>
+        <a href="#articles" class="btn btn-ghost">تصفّح المقالات</a>
+      </div>
+    </div>
+
+    <div class="terminal" aria-hidden="true">
+      <div class="bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="title">bash — hamam@termux</span>
+      </div>
+      <div class="body">
+        <div class="line muted"># اليوم الأول من رحلة التعلّم</div>
+        <div class="line"><span class="c1">$</span> <span id="typed-out"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">// المسارات</span>
+        <h2>ابدأ من هنا</h2>
+      </div>
+      <a href="#" class="see-all">عرض كل المسارات ‹</a>
+    </div>
+
+    <div class="cat-grid">
+      <article class="cat-card">
+        <span class="bar-accent" style="background:var(--amber)"></span>
+        <span class="tag">01 · basics</span>
+        <h3>أساسيات البرمجة</h3>
+        <p>المفاهيم اللي لازم تفهمها قبل أي لغة برمجة.</p>
+      </article>
+      <article class="cat-card">
+        <span class="bar-accent" style="background:var(--cyan)"></span>
+        <span class="tag">02 · database</span>
+        <h3>SQL</h3>
+        <p>تعامل مع قواعد البيانات من الاستعلام الأول.</p>
+      </article>
+      <article class="cat-card">
+        <span class="bar-accent" style="background:var(--pink)"></span>
+        <span class="tag">03 · markup</span>
+        <h3>HTML</h3>
+        <p>بناء هيكل صفحات الويب بشكل صحيح.</p>
+      </article>
+      <article class="cat-card">
+        <span class="bar-accent" style="background:var(--green)"></span>
+        <span class="tag">04 · style</span>
+        <h3>CSS</h3>
+        <p>تنسيق وتصميم الصفحات وجعلها احترافية.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="articles">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">// أحدث المقالات</span>
+        <h2>مقالات مختارة</h2>
+      </div>
+      <a href="#" class="see-all">كل المقالات ‹</a>
+    </div>
+
+    <div class="article-list">
+      <a class="article-row" href="#">
+        <span class="idx mono">001</span>
+        <div>
+          <h4>الطريق الصحيح لتعلم البرمجة من الصفر</h4>
+          <span class="meta">basics · 6 دقائق قراءة</span>
+        </div>
+        <span class="pill">أساسيات</span>
+      </a>
+      <a class="article-row" href="#">
+        <span class="idx mono">002</span>
+        <div>
+          <h4>مقدمة في SQL: أول استعلام تكتبه</h4>
+          <span class="meta">sql · 8 دقائق قراءة</span>
+        </div>
+        <span class="pill">SQL</span>
+      </a>
+      <a class="article-row" href="#">
+        <span class="idx mono">003</span>
+        <div>
+          <h4>بناء أول صفحة HTML من الصفر</h4>
+          <span class="meta">html · 5 دقائق قراءة</span>
+        </div>
+        <span class="pill">HTML</span>
+      </a>
+      <a class="article-row" href="#">
+        <span class="idx mono">004</span>
+        <div>
+          <h4>تنسيق الصفحات باستخدام Flexbox</h4>
+          <span class="meta">css · 7 دقائق قراءة</span>
+        </div>
+        <span class="pill">CSS</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="search-block" role="search">
+      <span class="prompt-sign">$</span>
+      <input type="text" id="searchInput" placeholder="ابحث_عن_مقال --topic=...">
+      <button id="searchBtn">بحث</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Hamam Tech — جميع الحقوق محفوظة</span>
+    <span class="mono">built with html · css · js</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const primaryNav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', () => {
+    const isOpen = primaryNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  // Terminal typing effect
+  const phrases = [
+    'echo "مرحبا بك في Hamam Tech"',
+    'learn --topic=html --level=beginner',
+    'sql> SELECT * FROM دروس WHERE مستوى = "مبتدئ";'
+  ];
+  const out = document.getElementById('typed-out');
+  let pIndex = 0, cIndex = 0, deleting = false;
+
+  function typeLoop(){
+    const current = phrases[pIndex];
+    if(!deleting){
+      out.textContent = current.slice(0, cIndex+1);
+      cIndex++;
+      if(cIndex === current.length){ deleting = true; setTimeout(typeLoop, 1400); return; }
+    } else {
+      out.textContent = current.slice(0, cIndex-1);
+      cIndex--;
+      if(cIndex === 0){ deleting = false; pIndex = (pIndex+1) % phrases.length; }
+    }
+    setTimeout(typeLoop, deleting ? 25 : 45);
+  }
+  typeLoop();
+
+  // Search button (placeholder behavior)
+  document.getElementById('searchBtn').addEventListener('click', () => {
+    const q = document.getElementById('searchInput').value.trim();
+    if(q){ alert('نتائج البحث عن: ' + q); }
+  });
+
+  // Handle internal anchor links ourselves so they scroll smoothly
+  // instead of being treated as external navigation (and close the mobile menu).
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = link.getAttribute('href').slice(1);
+      const target = id ? document.getElementById(id) : null;
+      if(target){
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      primaryNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
