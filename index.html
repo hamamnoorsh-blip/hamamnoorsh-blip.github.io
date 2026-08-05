@@ -258,6 +258,38 @@
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration:.001s !important; animation-iteration-count:1 !important; }
   }
+  .plans{
+    max-width:1180px; margin:36px auto 0; padding:0 20px;
+  }
+  .plans-head{ text-align:center; margin-bottom:26px; }
+  .plans-head .eyebrow{
+    font-family:'JetBrains Mono', monospace; color:var(--amber); font-size:.75rem;
+    display:block; margin-bottom:8px; letter-spacing:1px;
+  }
+  .plans-head h2{ font-size:1.4rem; font-weight:800; margin-bottom:6px; }
+  .plans-head p{ color:var(--muted); font-size:.9rem; }
+
+  .lang-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:12px;
+  }
+  .lang-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 12px; text-align:center; transition:.15s ease; display:flex;
+    flex-direction:column; align-items:center; gap:10px;
+  }
+  .lang-card:hover{ transform:translateY(-3px); border-color:var(--lc, var(--amber)); }
+  .lang-badge{
+    width:52px; height:52px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-weight:800; font-size:.95rem;
+    background:color-mix(in srgb, var(--lc) 18%, transparent);
+    border:1px solid var(--lc);
+    color:var(--lc);
+  }
+  .lang-card span{ font-size:.85rem; color:var(--text); font-weight:600; }
+
+  @media (max-width: 620px){
+    .lang-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -292,6 +324,48 @@
 </header>
 
 <main id="main">
+
+  <section class="plans">
+    <div class="plans-head">
+      <span class="eyebrow">// خطط الدراسة</span>
+      <h2>خطط دراسة اللغات المتاحة</h2>
+      <p>اختار اللغة اللي عايز تبدأ بيها</p>
+    </div>
+    <div class="lang-grid">
+      <a class="lang-card" href="articles/html-basics.html" style="--lc:#e35b41">
+        <span class="lang-badge">&lt;/&gt;</span>
+        <span>HTML</span>
+      </a>
+      <a class="lang-card" href="#" style="--lc:#5b9fe3">
+        <span class="lang-badge">{ }</span>
+        <span>CSS</span>
+      </a>
+      <a class="lang-card" href="#" style="--lc:#e3c341">
+        <span class="lang-badge">JS</span>
+        <span>JavaScript</span>
+      </a>
+      <a class="lang-card" href="#" style="--lc:#d15b9e">
+        <span class="lang-badge">$</span>
+        <span>SASS</span>
+      </a>
+      <a class="lang-card" href="#" style="--lc:#4177c9">
+        <span class="lang-badge">TS</span>
+        <span>TypeScript</span>
+      </a>
+      <a class="lang-card" href="#" style="--lc:#5b8fc9">
+        <span class="lang-badge">C++</span>
+        <span>C++</span>
+      </a>
+      <a class="lang-card" href="#" style="--lc:#8892d1">
+        <span class="lang-badge">PHP</span>
+        <span>PHP</span>
+      </a>
+      <a class="lang-card" href="#" style="--lc:#e3b341">
+        <span class="lang-badge">PY</span>
+        <span>Python</span>
+      </a>
+    </div>
+  </section>
 
   <p class="crumb">
     <a href="#">🏠 الرئيسية</a> <span>›</span> <a href="#">المقالات</a> <span>›</span> <span style="color:var(--text)">الطريق الصحيح لتعلم البرمجة</span>
