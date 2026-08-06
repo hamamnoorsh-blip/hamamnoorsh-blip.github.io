@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقدمة في JavaScript: أول خطوة نحو التفاعل | Hamam Tech</title>
+<meta name="description" content="تعرّف على JavaScript: كيف تضيف تفاعل حقيقي لصفحة الويب — متغيرات، دوال، والتعامل مع عناصر HTML.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hamamnoorsh-blip.github.io/articles/js-basics.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css">
+<style>:root{ --lc:#e3c341; }</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="logo"><span class="prompt">~$</span> Hamam<span style="color:var(--amber)">Tech</span></div>
+    <a href="../index.html" class="back-link">→ الرئيسية</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumb">
+    <a href="../index.html">🏠 الرئيسية</a> <span>›</span> <a href="../index.html#articles">المقالات</a> <span>›</span> <span style="color:var(--text)">مقدمة في JavaScript</span>
+  </p>
+
+  <div class="art-head">
+    <span class="pill">JavaScript</span>
+    <h1>مقدمة في JavaScript: أول خطوة نحو التفاعل</h1>
+    <span class="meta">مستوى: مبتدئ (بعد HTML وCSS) · 7 دقائق قراءة</span>
+  </div>
+
+  <article>
+    <p>HTML بتبني الهيكل، CSS بتضيف الشكل، و<strong>JavaScript</strong> هي اللي بتضيف <strong>التفاعل</strong> — يعني الصفحة تستجيب لضغطة زرار، تتحقق من نموذج، تعرض وتخفي عناصر، أو تجيب بيانات من الإنترنت من غير ما تعمل Refresh.</p>
+
+    <h2>1. إزاي تربطها بصفحة HTML؟</h2>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">index.html</span></div>
+      <pre><span class="tag">&lt;body&gt;</span>
+    <span class="cmt">&lt;!-- محتوى الصفحة --&gt;</span>
+
+    <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="str">"script.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="tag">&lt;/body&gt;</span></pre>
+    </div>
+    <p>بتحط وسم <code class="mono">&lt;script&gt;</code> في آخر الصفحة عادةً، عشان يتضمن إن كل عناصر HTML اتحمّلت قبل ما جافاسكربت يحاول يوصلها.</p>
+
+    <h2>2. المتغيرات (Variables)</h2>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">script.js</span></div>
+      <pre><span class="kw">let</span> name = <span class="str">"حمام"</span>;
+<span class="kw">const</span> age = <span class="num">25</span>;
+
+console.<span class="fn">log</span>(<span class="str">`مرحبًا `</span> + name);</pre>
+    </div>
+    <ul>
+      <li><code class="mono">let</code> — لمتغيّر ممكن قيمته تتغيّر بعدين.</li>
+      <li><code class="mono">const</code> — لقيمة ثابتة مش هتتغيّر.</li>
+      <li><code class="mono">console.log()</code> — بيطبع قيمة في أدوات المطوّر (Developer Tools) عشان تتابع كودك.</li>
+    </ul>
+
+    <h2>3. الدوال (Functions)</h2>
+    <p>الدالة عبارة عن "وصفة" بتنفّذ مجموعة أوامر كل ما تناديها:</p>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">script.js</span></div>
+      <pre><span class="kw">function</span> <span class="fn">greet</span>(name) {
+    <span class="kw">return</span> <span class="str">`أهلاً `</span> + name + <span class="str">`!`</span>;
+}
+
+console.<span class="fn">log</span>(<span class="fn">greet</span>(<span class="str">"حمام"</span>)); <span class="cmt">// أهلاً حمام!</span></pre>
+    </div>
+
+    <h2>4. التعامل مع عناصر HTML (DOM)</h2>
+    <p>أقوى حاجة في JavaScript إنك تقدر توصل لأي عنصر في الصفحة وتغيّره:</p>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">index.html</span></div>
+      <pre><span class="tag">&lt;button</span> <span class="attr">id</span>=<span class="str">"myBtn"</span><span class="tag">&gt;</span>اضغط هنا<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">id</span>=<span class="str">"msg"</span><span class="tag">&gt;&lt;/p&gt;</span></pre>
+    </div>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">script.js</span></div>
+      <pre><span class="kw">const</span> btn = document.<span class="fn">getElementById</span>(<span class="str">"myBtn"</span>);
+<span class="kw">const</span> msg = document.<span class="fn">getElementById</span>(<span class="str">"msg"</span>);
+
+btn.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, () => {
+    msg.textContent = <span class="str">"تم الضغط على الزر!"</span>;
+});</pre>
+    </div>
+    <p>الكود ده بيقول: "لما حد يضغط على الزر، غيّر نص الفقرة." جرّبه بنفسك — ده أساس أي تفاعل تشوفه في أي موقع.</p>
+
+    <div class="callout">
+      <strong>💡 ملاحظة</strong>
+      <code class="mono">document</code> هو "الباب" اللي بيوصلك بكل عناصر HTML من داخل جافاسكربت. أي تعديل على الصفحة بعد ما تحمّل بيمر من هنا.
+    </div>
+
+    <h2>5. إيه اللي بعده؟</h2>
+    <p>بعد ما تتقن الأساسيات دي، الخطوة الطبيعية هي تتعلم الشروط (<code class="mono">if/else</code>)، الحلقات (<code class="mono">for</code>, <code class="mono">while</code>)، والتعامل مع النماذج (Forms) — وبعدين تقدر تبدأ في مكتبات زي React لبناء تطبيقات أكبر.</p>
+  </article>
+
+  <div class="nav-links">
+    <a href="../index.html">← رجوع لكل المقالات</a>
+    <a href="css-basics.html">→ مقال CSS الأساسي</a>
+  </div>
+</main>
+
+<footer>© 2026 Hamam Tech</footer>
+</body>
+</html>

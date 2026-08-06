@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقدمة في SASS: CSS بقدرات أقوى | Hamam Tech</title>
+<meta name="description" content="تعرّف على SASS: امتداد لـ CSS يضيف متغيرات، تداخل قواعد، وملفات جزئية — ويجعل كتابة الأنماط أسرع وأكثر تنظيمًا.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hamamnoorsh-blip.github.io/articles/sass-basics.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css">
+<style>:root{ --lc:#d15b9e; }</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="logo"><span class="prompt">~$</span> Hamam<span style="color:var(--amber)">Tech</span></div>
+    <a href="../index.html" class="back-link">→ الرئيسية</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumb">
+    <a href="../index.html">🏠 الرئيسية</a> <span>›</span> <a href="../index.html#articles">المقالات</a> <span>›</span> <span style="color:var(--text)">مقدمة في SASS</span>
+  </p>
+
+  <div class="art-head">
+    <span class="pill">SASS</span>
+    <h1>مقدمة في SASS: CSS بقدرات أقوى</h1>
+    <span class="meta">مستوى: مبتدئ (بعد إتقان CSS) · 6 دقائق قراءة</span>
+  </div>
+
+  <article>
+    <p><strong>SASS</strong> (Syntactically Awesome Style Sheets) مش لغة بديلة عن CSS — هي <strong>امتداد</strong> ليها. يعني بتكتب كود شبه CSS تمامًا، بس بمميزات إضافية بتسهّل حياتك في المشاريع الكبيرة، وفي الآخر بيتحوّل (Compile) لملف CSS عادي يفهمه أي متصفح.</p>
+
+    <h2>1. ليه محتاج SASS أصلاً؟</h2>
+    <p>لما تكتب CSS عادي في مشروع كبير، بتلاقي نفسك بتكرر نفس القيم (ألوان، مسافات) في أماكن كتير، ومفيش طريقة تعمل "متغير" أو "دالة". SASS بيحل المشكلة دي.</p>
+
+    <h2>2. المتغيرات (Variables)</h2>
+    <p>بدل ما تكتب نفس اللون 10 مرات، تعرّفه مرة واحدة:</p>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">style.scss</span></div>
+      <pre><span class="kw">$primary-color</span>: <span class="val">#e3b341</span>;
+<span class="kw">$spacing</span>: <span class="val">16px</span>;
+
+<span class="sel">.btn</span> {
+    <span class="prop">background</span>: <span class="kw">$primary-color</span>;
+    <span class="prop">padding</span>: <span class="kw">$spacing</span>;
+}</pre>
+    </div>
+    <p>لو حبيت تغيّر اللون الأساسي للموقع كله، بتغيّره مرة واحدة في المتغير، وكل مكان بيستخدمه بيتحدث تلقائيًا.</p>
+
+    <h2>3. التداخل (Nesting)</h2>
+    <p>في CSS عادي بتكرر اسم العنصر الأب كل مرة. في SASS تقدر "تعشش" القواعد جوا بعض:</p>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">style.scss</span></div>
+      <pre><span class="sel">.card</span> {
+    <span class="prop">padding</span>: <span class="val">20px</span>;
+
+    <span class="sel">h3</span> {
+        <span class="prop">color</span>: <span class="kw">$primary-color</span>;
+    }
+
+    <span class="sel">&:hover</span> {
+        <span class="prop">transform</span>: <span class="val">translateY(-3px)</span>;
+    }
+}</pre>
+    </div>
+    <p>ده بيتحوّل تلقائيًا لـ <code class="mono">.card h3</code> و <code class="mono">.card:hover</code> في ملف الـ CSS النهائي — بس الكود المصدري بقى أنظف وأقرب لهيكل HTML.</p>
+
+    <h2>4. الملفات الجزئية (Partials) والاستيراد</h2>
+    <p>تقدر تقسّم الأنماط لملفات صغيرة (زي <code class="mono">_buttons.scss</code>, <code class="mono">_colors.scss</code>) وتجمعهم في ملف رئيسي واحد:</p>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">main.scss</span></div>
+      <pre><span class="kw">@use</span> <span class="str">'colors'</span>;
+<span class="kw">@use</span> <span class="str">'buttons'</span>;</pre>
+    </div>
+
+    <div class="callout">
+      <strong>⚠️ مهم تعرفه</strong>
+      المتصفح مش بيفهم ملفات <code class="mono">.scss</code> مباشرة. لازم "تحوّلها" (Compile) لملف <code class="mono">.css</code> عادي — إما بأداة زي Sass CLI، أو تلقائيًا لو بتستخدم أدوات بناء زي Vite أو Webpack.</p>
+    </div>
+
+    <h2>5. إيه اللي بعده؟</h2>
+    <p>لو لسه بتتعلم CSS، مفيش داعي تستعجل على SASS — أتقن CSS الأول (خصوصًا Flexbox وGrid)، وبعدها SASS هتوفّرلك وقت كبير في أي مشروع فيه أكتر من صفحة أو تصميم متكرر.</p>
+  </article>
+
+  <div class="nav-links">
+    <a href="../index.html">← رجوع لكل المقالات</a>
+    <a href="css-basics.html">→ مقال CSS الأساسي</a>
+  </div>
+</main>
+
+<footer>© 2026 Hamam Tech</footer>
+</body>
+</html>

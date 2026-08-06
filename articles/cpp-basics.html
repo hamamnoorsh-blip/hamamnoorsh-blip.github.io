@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقدمة في ++C: البوابة إلى البرمجة الجادة | Hamam Tech</title>
+<meta name="description" content="تعرّف على C++: لغة برمجة قوية وسريعة تُستخدم في الألعاب والأنظمة، وأول برنامج تكتبه بها.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hamamnoorsh-blip.github.io/articles/cpp-basics.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css">
+<style>:root{ --lc:#5b8fc9; }</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="logo"><span class="prompt">~$</span> Hamam<span style="color:var(--amber)">Tech</span></div>
+    <a href="../index.html" class="back-link">→ الرئيسية</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumb">
+    <a href="../index.html">🏠 الرئيسية</a> <span>›</span> <a href="../index.html#articles">المقالات</a> <span>›</span> <span style="color:var(--text)">مقدمة في ++C</span>
+  </p>
+
+  <div class="art-head">
+    <span class="pill">C++</span>
+    <h1>مقدمة في ++C: البوابة إلى البرمجة الجادة</h1>
+    <span class="meta">مستوى: مبتدئ · 6 دقائق قراءة</span>
+  </div>
+
+  <article>
+    <p><strong>++C</strong> من أقدم وأقوى لغات البرمجة الموجودة، وبتُستخدم في بناء الألعاب (زي محركات Unreal Engine)، أنظمة التشغيل، والبرامج اللي محتاجة سرعة أداء عالية جدًا. مختلفة تمامًا عن HTML/CSS/JS — دي لغة <strong>برمجة تجميعية (Compiled)</strong> بتشتغل مباشرة مع الجهاز.</p>
+
+    <h2>1. الفرق بينها وبين JavaScript</h2>
+    <p>JavaScript بيقرأها المتصفح مباشرة سطر بسطر. ++C لازم "تترجمها" (Compile) لملف تنفيذي (.exe مثلاً) قبل ما تشتغل — ده اللي بيديها السرعة العالية دي.</p>
+
+    <h2>2. أول برنامج: Hello World</h2>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">main.cpp</span></div>
+      <pre><span class="cmt">// تضمين مكتبة الإدخال والإخراج</span>
+<span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    std::cout &lt;&lt; <span class="str">"مرحبًا بالعالم!"</span> &lt;&lt; std::endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+    </div>
+    <ul>
+      <li><code class="mono">#include &lt;iostream&gt;</code> — بيستورد المكتبة اللي فيها أدوات الطباعة.</li>
+      <li><code class="mono">int main()</code> — أي برنامج ++C لازم يبدأ من هنا، دي الدالة الرئيسية.</li>
+      <li><code class="mono">std::cout &lt;&lt;</code> — بيطبع نص على الشاشة.</li>
+      <li><code class="mono">return 0;</code> — بيقول للنظام إن البرنامج خلص من غير أخطاء.</li>
+    </ul>
+
+    <h2>3. المتغيرات وأنواع البيانات</h2>
+    <p>على عكس JavaScript، ++C بتطلب منك تحدد نوع كل متغيّر بوضوح:</p>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">main.cpp</span></div>
+      <pre><span class="kw">int</span> age = <span class="num">25</span>;              <span class="cmt">// رقم صحيح</span>
+<span class="kw">double</span> price = <span class="num">19.99</span>;      <span class="cmt">// رقم عشري</span>
+<span class="kw">char</span> grade = <span class="str">'A'</span>;           <span class="cmt">// حرف واحد</span>
+<span class="kw">bool</span> isReady = <span class="kw">true</span>;        <span class="cmt">// صح أو خطأ</span></pre>
+    </div>
+
+    <div class="callout">
+      <strong>⚠️ محتاج تعرفه</strong>
+      عشان تشغّل ++C على تليفونك في Termux، تقدر تثبّت المترجم بالأمر <code class="mono">pkg install clang</code>، وبعدين تترجم ملفك بـ <code class="mono">clang++ main.cpp -o app</code> وتشغّله بـ <code class="mono">./app</code>.
+    </div>
+
+    <h2>4. ليه تتعلم ++C أصلاً؟</h2>
+    <ul>
+      <li>بتفهم إزاي الكمبيوتر بيشتغل من جوّه (الذاكرة، الأداء) بشكل أعمق بكتير من لغات الويب.</li>
+      <li>أساس قوي لو عايز تدخل مجال تطوير الألعاب أو الأنظمة.</li>
+      <li>بتتعلم انضباط في الكود صعب تلاقيه في لغات أسهل زي JavaScript.</li>
+    </ul>
+
+    <h2>5. إيه اللي بعده؟</h2>
+    <p>++C مش أول لغة الأفضل تبدأ بيها لو هدفك تطوير مواقع ويب — ركّز الأول على HTML/CSS/JS. لكن لو حابب تفهم البرمجة من جذورها، أو هدفك الألعاب والأنظمة، ++C اختيار ممتاز بعد ما تاخد أساسيات البرمجة العامة.</p>
+  </article>
+
+  <div class="nav-links">
+    <a href="../index.html">← رجوع لكل المقالات</a>
+    <a href="js-basics.html">→ مقال JavaScript الأساسي</a>
+  </div>
+</main>
+
+<footer>© 2026 Hamam Tech</footer>
+</body>
+</html>
