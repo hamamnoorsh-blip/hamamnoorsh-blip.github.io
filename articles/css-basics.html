@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تنسيق الصفحات باستخدام CSS من الصفر | Hamam Tech</title>
+<meta name="description" content="تعلّم أساسيات CSS خطوة بخطوة: كيف تربطها بـ HTML، أهم الخصائص، والمحددات (Selectors)، مع أمثلة عملية.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hamamnoorsh-blip.github.io/articles/css-basics.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0f1115; --bg-raised: #171a21; --bg-card: #1b1e26; --line: #2a2e38;
+    --text: #e8e9ec; --muted: #8b93a7; --amber: #e3b341; --cyan: #5fd0dc;
+    --green: #7ec88f; --pink: #d98b9c; --radius: 10px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ background:var(--bg); color:var(--text); font-family:'Cairo', sans-serif; line-height:1.8; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  a{ color:inherit; text-decoration:none; }
+
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(15,17,21,0.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; max-width:820px; margin:0 auto; padding:14px 20px; }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono', monospace; font-weight:800; font-size:1.05rem; }
+  .logo .prompt{ color:var(--green); }
+  .back-link{ font-family:'JetBrains Mono',monospace; font-size:.82rem; color:var(--muted); border:1px solid var(--line); padding:7px 14px; border-radius:8px; transition:.15s; }
+  .back-link:hover{ color:var(--amber); border-color:var(--amber); }
+
+  main{ max-width:760px; margin:0 auto; padding:36px 20px 80px; }
+
+  .crumb{ color:var(--muted); font-size:.82rem; margin-bottom:22px; display:flex; gap:6px; flex-wrap:wrap; }
+  .crumb a:hover{ color:var(--amber); }
+
+  .art-head{ margin-bottom:32px; }
+  .pill{
+    font-family:'JetBrains Mono',monospace; font-size:.72rem; padding:4px 10px;
+    border-radius:20px; border:1px solid var(--cyan); color:var(--cyan); display:inline-block; margin-bottom:14px;
+  }
+  h1{ font-size:1.75rem; font-weight:800; line-height:1.5; margin-bottom:14px; }
+  .meta{ color:var(--muted); font-size:.85rem; font-family:'JetBrains Mono',monospace; }
+
+  article h2{
+    font-size:1.25rem; font-weight:800; margin:38px 0 14px; padding-inline-start:12px;
+    border-inline-start:3px solid var(--amber);
+  }
+  article h3{ font-size:1.05rem; font-weight:700; margin:26px 0 10px; color:var(--cyan); }
+  article p{ color:#d3d5db; margin-bottom:16px; font-size:1rem; }
+  article ul, article ol{ margin:0 0 16px; padding-inline-start:22px; color:#d3d5db; }
+  article li{ margin-bottom:8px; }
+  article strong{ color:var(--amber); font-weight:700; }
+
+  .code-block{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    margin:18px 0 24px; overflow:hidden;
+  }
+  .code-block .bar{
+    display:flex; align-items:center; gap:8px; padding:9px 14px;
+    background:var(--bg-raised); border-bottom:1px solid var(--line);
+  }
+  .code-block .dot{ width:9px; height:9px; border-radius:50%; }
+  .dot.r{ background:#e0605a; } .dot.y{ background:#e3b341; } .dot.g{ background:#7ec88f; }
+  .code-block .fname{ margin-inline-start:auto; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:.72rem; }
+  .code-block pre{
+    padding:18px; overflow-x:auto; direction:ltr; text-align:left;
+    font-family:'JetBrains Mono',monospace; font-size:.85rem; line-height:1.7;
+  }
+  .code-block .sel{ color:var(--cyan); }
+  .code-block .prop{ color:var(--amber); }
+  .code-block .val{ color:var(--green); }
+  .code-block .cmt{ color:var(--muted); }
+  .code-block .tag{ color:var(--cyan); }
+  .code-block .attr{ color:var(--amber); }
+  .code-block .str{ color:var(--green); }
+
+  .callout{
+    background:var(--bg-card); border:1px solid var(--line); border-inline-start:3px solid var(--amber);
+    border-radius:var(--radius); padding:16px 18px; margin:20px 0; font-size:.92rem; color:#d3d5db;
+  }
+  .callout strong{ display:block; margin-bottom:6px; color:var(--amber); font-family:'JetBrains Mono',monospace; font-size:.8rem; }
+
+  .demo-box{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; margin:18px 0 24px;
+  }
+  .demo-box .demo-label{ font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted); margin-bottom:12px; display:block; }
+
+  .nav-links{
+    display:flex; justify-content:space-between; gap:14px; margin-top:48px;
+    padding-top:24px; border-top:1px solid var(--line);
+  }
+  .nav-links a{
+    font-family:'JetBrains Mono',monospace; font-size:.82rem; color:var(--muted);
+    border:1px solid var(--line); padding:10px 16px; border-radius:8px; transition:.15s;
+  }
+  .nav-links a:hover{ color:var(--amber); border-color:var(--amber); }
+
+  footer{ border-top:1px solid var(--line); padding:28px 20px; color:var(--muted); font-size:.8rem; text-align:center; }
+
+  @media (max-width:600px){
+    h1{ font-size:1.4rem; }
+    .nav-links{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="logo"><span class="prompt">~$</span> Hamam<span style="color:var(--amber)">Tech</span></div>
+    <a href="../index.html" class="back-link">→ الرئيسية</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumb">
+    <a href="../index.html">🏠 الرئيسية</a> <span>›</span> <a href="../index.html#articles">المقالات</a> <span>›</span> <span style="color:var(--text)">تنسيق الصفحات باستخدام CSS</span>
+  </p>
+
+  <div class="art-head">
+    <span class="pill">CSS</span>
+    <h1>تنسيق الصفحات باستخدام CSS من الصفر</h1>
+    <span class="meta">مستوى: مبتدئ · 7 دقائق قراءة</span>
+  </div>
+
+  <article>
+    <p>لو قريت مقال <strong>HTML</strong> قبل كده، تعرف إن HTML بتديك هيكل الصفحة بس — عنوان، فقرة، صورة — من غير أي شكل أو لون. <strong>CSS</strong> (Cascading Style Sheets) هي اللغة اللي بتاخد نفس الهيكل ده وتحوّله لصفحة فعلاً شكلها احترافي: ألوان، خطوط، مسافات، وترتيب العناصر.</p>
+
+    <h2>1. إزاي تربط CSS بصفحة HTML؟</h2>
+    <p>في 3 طرق، لكن الأفضل والأكتر استخدامًا في المشاريع الحقيقية هي <strong>ملف خارجي منفصل</strong>:</p>
+
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">index.html</span></div>
+      <pre><span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="str">"stylesheet"</span> <span class="attr">href</span>=<span class="str">"style.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span></pre>
+    </div>
+
+    <p>السطر ده بيقول للمتصفح "روح هات التنسيقات من ملف <code class="mono">style.css</code> وطبّقها على الصفحة دي". كده لو غيّرت لون في ملف الـ CSS، كل صفحات الموقع اللي بتستخدم نفس الملف هتتحدث تلقائيًا.</p>
+
+    <div class="callout">
+      <strong>💡 ليه ملف خارجي أفضل؟</strong>
+      لأنك بتفصل الشكل (Style) عن الهيكل (Structure). ده بيخلي الكود أنظف، وأسهل في الصيانة، وتقدر تستخدم نفس ملف الـ CSS على أكتر من صفحة.
+    </div>
+
+    <h2>2. تركيبة قاعدة CSS الأساسية</h2>
+    <p>كل قاعدة CSS بتتكون من 3 أجزاء:</p>
+
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">style.css</span></div>
+      <pre><span class="sel">h1</span> {
+    <span class="prop">color</span>: <span class="val">navy</span>;
+    <span class="prop">font-size</span>: <span class="val">32px</span>;
+}</pre>
+    </div>
+
+    <ul>
+      <li><strong>المحدد (Selector)</strong> — <code class="mono">h1</code> — بيحدد أي عنصر في الصفحة هتنسّقه.</li>
+      <li><strong>الخاصية (Property)</strong> — <code class="mono">color</code>, <code class="mono">font-size</code> — إيه اللي عايز تغيّره.</li>
+      <li><strong>القيمة (Value)</strong> — <code class="mono">navy</code>, <code class="mono">32px</code> — قد إيه أو إزاي.</li>
+    </ul>
+
+    <h2>3. أشهر أنواع المحددات (Selectors)</h2>
+
+    <h3>محدد الوسم (Tag Selector)</h3>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">style.css</span></div>
+      <pre><span class="sel">p</span> {
+    <span class="prop">color</span>: <span class="val">#333</span>;
+}</pre>
+    </div>
+    <p>بيطبّق التنسيق على كل وسم <code class="mono">&lt;p&gt;</code> في الصفحة.</p>
+
+    <h3>محدد الفئة (Class Selector)</h3>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">style.css</span></div>
+      <pre><span class="cmt">/* في CSS يبدأ بنقطة */</span>
+<span class="sel">.highlight</span> {
+    <span class="prop">background</span>: <span class="val">yellow</span>;
+}</pre>
+    </div>
+    <p>وفي HTML تستخدمه كده:</p>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">index.html</span></div>
+      <pre><span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="str">"highlight"</span><span class="tag">&gt;</span>نص مهم<span class="tag">&lt;/p&gt;</span></pre>
+    </div>
+
+    <div class="callout">
+      <strong>⚠️ ملاحظة</strong>
+      محدد الفئة (Class) بيبدأ بنقطة <code class="mono">.</code> في CSS، ومحدد المعرّف الفريد (ID) بيبدأ بـ <code class="mono">#</code> — وبيُستخدم لعنصر واحد بس في الصفحة كلها.
+    </div>
+
+    <h2>4. Box Model — أهم مفهوم في CSS</h2>
+    <p>كل عنصر في الصفحة عبارة عن "صندوق" مكوّن من 4 طبقات، من الداخل للخارج:</p>
+    <ul>
+      <li><strong>Content</strong> — المحتوى نفسه (النص أو الصورة)</li>
+      <li><strong>Padding</strong> — المسافة الداخلية بين المحتوى وحدود الصندوق</li>
+      <li><strong>Border</strong> — الحد أو الإطار</li>
+      <li><strong>Margin</strong> — المسافة الخارجية بين الصندوق والعناصر التانية</li>
+    </ul>
+
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">style.css</span></div>
+      <pre><span class="sel">.card</span> {
+    <span class="prop">padding</span>: <span class="val">20px</span>;
+    <span class="prop">border</span>: <span class="val">1px solid #ccc</span>;
+    <span class="prop">margin</span>: <span class="val">10px</span>;
+}</pre>
+    </div>
+
+    <h2>5. جرّب بنفسك دلوقتي</h2>
+    <p>لو عندك ملف <code class="mono">test.html</code> من مقال HTML اللي فات، أنشئ جنبه ملف اسمه <code class="mono">style.css</code> والصق فيه:</p>
+
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">style.css</span></div>
+      <pre><span class="sel">body</span> {
+    <span class="prop">font-family</span>: <span class="val">sans-serif</span>;
+    <span class="prop">background</span>: <span class="val">#f4f4f4</span>;
+    <span class="prop">text-align</span>: <span class="val">center</span>;
+}
+
+<span class="sel">h1</span> {
+    <span class="prop">color</span>: <span class="val">#e3b341</span>;
+}
+
+<span class="sel">a</span> {
+    <span class="prop">color</span>: <span class="val">#5fd0dc</span>;
+    <span class="prop">text-decoration</span>: <span class="val">none</span>;
+}</pre>
+    </div>
+
+    <p>وفي <code class="mono">test.html</code>، ضيف السطر ده جوه <code class="mono">&lt;head&gt;</code>:</p>
+    <div class="code-block">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">test.html</span></div>
+      <pre><span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="str">"stylesheet"</span> <span class="attr">href</span>=<span class="str">"style.css"</span><span class="tag">&gt;</span></pre>
+    </div>
+
+    <p>افتح الصفحة تاني في المتصفح — هتلاحظ الفرق فورًا في الألوان والخط.</p>
+
+    <h2>6. إيه اللي بعده؟</h2>
+    <p>دلوقتي عندك أساس HTML للهيكل، وCSS للشكل. الخطوة الطبيعية بعد كده هي <strong>Flexbox</strong> و <strong>Grid</strong> — أدوات CSS متقدمة لترتيب العناصر بجانب بعض بسهولة (زي شبكة البطاقات اللي شايفها في الموقع ده نفسه).</p>
+  </article>
+
+  <div class="nav-links">
+    <a href="../index.html">← رجوع لكل المقالات</a>
+    <a href="html-basics.html">→ مقال HTML السابق</a>
+  </div>
+</main>
+
+<footer>© 2026 Hamam Tech</footer>
+
+</body>
+</html>
