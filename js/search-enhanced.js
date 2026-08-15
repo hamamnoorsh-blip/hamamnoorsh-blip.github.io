@@ -1,8 +1,6 @@
-// Enhanced Search Functionality
-const articlesData = [
+K/ Enhanced Search FunctiocticlesData = [
   {
-    id: 1,
-    title: 'أساسيات البرمجة: المفاهيم اللي لازم تفهمها الأول',
+    id:   title: 'أساسيات البرمجة: المفاهيم اللي لازم تفهمها الأول',
     slug: 'programming-basics',
     url: 'articles/programming-basics.html',
     description: 'المفاهيم الأساسية المشتركة بين كل لغات البرمجة',
@@ -11,7 +9,7 @@ const articlesData = [
     readTime: 6,
     language: 'أساسيات'
   },
-  {
+  
     id: 2,
     title: 'مقدمة في SQL: أول استعلام تكتبه',
     slug: 'sql-basics',
@@ -69,7 +67,7 @@ const articlesData = [
   {
     id: 7,
     title: 'مقدمة في TypeScript: جافاسكربت مع أمان أكتر',
-    slug: 'ts-basics',
+   : 'ts-basics',
     url: 'articles/ts-basics.html',
     description: 'تعلّم TypeScript',
     tags: ['typescript', 'javascript', 'متوسط'],
@@ -89,11 +87,7 @@ const articlesData = [
     language: 'C++'
   },
   {
-    id: 9,
-    title: 'مقدمة في PHP: لغة السيرفر الأشهر',
-    slug: 'php-basics',
-    url: 'articles/php-basics.html',
-    description: 'تعلّم PHP',
+    id: 9,    description: 'تعلّم PHP',
     tags: ['php', 'backend', 'مبتدئ'],
     difficulty: 'easy',
     readTime: 6,
@@ -143,7 +137,7 @@ function displaySearchResults(results, container) {
       <span class="idx mono" style="color: var(--muted); font-size: .8rem;">${String(article.id).padStart(3, '0')}</span>
       <div>
         <h4 style="font-size: 1rem; margin-bottom: 4px;">${article.title}</h4>
-        <span class="meta" style="color: var(--muted); font-size: .8rem; font-family: 'JetBrains Mono',monospace;">${article.language} · ${article.readTime} دقائق</span>
+        span class="meta" style="color: var(--muted); font-size: .8rem; font-family: 'JetBrains Mono',monospace;">${article.language} · ${article.readTime} دقائق</span>
       </div>
       <span class="pill" style="font-family:'JetBrains Mono',monospace; font-size:.7rem; padding:4px 10px; border-radius:20px; border:1px solid var(--line); color:var(--muted); white-space:nowrap;">${article.difficulty === 'easy' ? '🟢 سهل' : article.difficulty === 'medium' ? '🟡 متوسط' : '🔴 صعب'}</span>
     </a>
@@ -152,7 +146,7 @@ function displaySearchResults(results, container) {
 
 // Initialize search on pages that have search
 document.addEventListener('DOMContentLoaded', () => {
-  const searchInput = document.getElementById('searchInput');
+  const sarchInput = document.getElementById('searchInput');
   const searchContainer = document.getElementById('searchResults');
   
   if (searchInput) {
