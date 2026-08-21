@@ -60,4 +60,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://hamamnoorsh-blip.github.io/articles/linux-basics.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hamamnoorsh-blip.github.io/articles/termux-basics.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hamamnoorsh-blip.github.io/articles/ai-tools.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hamamnoorsh-blip.github.io/articles/digital-security.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hamamnoorsh-blip.github.io/articles/excel-basics.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hamamnoorsh-blip.github.io/articles/phone-maintenance.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
