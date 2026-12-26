@@ -1,0 +1,91 @@
+---
+interface Option {
+  label: string;
+  correct?: boolean;
+}
+
+interface Props {
+  question: string;
+  options: Option[];
+  explanation: string;
+  id: string;
+}
+
+const { question, options, explanation, id } = Astro.props;
+---
+
+<section class="ht-quiz not-content" data-ht-quiz id={`quiz-${id}`} aria-labelledby={`quiz-title-${id}`}>
+  <div class="ht-quiz__header">
+    <h3 class="ht-quiz__title" id={`quiz-title-${id}`}>اختبر فهمك</h3>
+    <button type="button" class="ht-quiz__reset" data-quiz-reset hidden>إعادة المحاولة</button>
+  </div>
+  <p class="ht-quiz__question">{question}</p>
+  <div class="ht-quiz__options" role="group" aria-labelledby={`quiz-title-${id}`}>
+    {options.map((opt) => (
+      <button
+        type="button"
+        class="ht-quiz__option"
+        data-correct={opt.correct ? 'true' : 'false'}
+      >
+        {opt.label}
+      </button>
+    ))}
+  </div>
+  <p class="ht-quiz__feedback" data-quiz-feedback hidden aria-live="polite" data-explanation={explanation}></p>
+</section>
+
+<script>
+  function initQuizzes() {
+    document.querySelectorAll<HTMLElement>('[data-ht-quiz]').forEach((quiz) => {
+      if (quiz.dataset.initialized === 'true') return;
+      quiz.dataset.initialized = 'true';
+
+      const options = Array.from(quiz.querySelectorAll<HTMLButtonElement>('.ht-quiz__option'));
+      const feedback = quiz.querySelector<HTMLElement>('[data-quiz-feedback]');
+      const resetBtn = quiz.querySelector<HTMLButtonElement>('[data-quiz-reset]');
+      const explanation = feedback?.dataset.explanation ?? '';
+
+      options.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isCorrect = btn.dataset.correct === 'true';
+          options.forEach((o) => {
+            o.disabled = true;
+            o.removeAttribute('data-state');
+            if (o.dataset.correct === 'true') {
+              o.dataset.state = 'correct';
+            }
+          });
+          if (!isCorrect) {
+            btn.dataset.state = 'incorrect';
+          }
+          if (feedback) {
+            feedback.hidden = false;
+            feedback.dataset.state = isCorrect ? 'correct' : 'incorrect';
+            feedback.textContent = isCorrect
+              ? `إجابة صحيحة! ${explanation}`
+              : `إجابة غير صحيحة. ${explanation}`;
+          }
+          if (resetBtn) {
+            resetBtn.hidden = false;
+          }
+        });
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        options.forEach((o) => {
+          o.disabled = false;
+          o.removeAttribute('data-state');
+        });
+        if (feedback) {
+          feedback.hidden = true;
+          feedback.removeAttribute('data-state');
+          feedback.textContent = '';
+        }
+        resetBtn.hidden = true;
+      });
+    });
+  }
+
+  initQuizzes();
+  document.addEventListener('astro:page-load', initQuizzes);
+</script>

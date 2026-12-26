@@ -1,0 +1,118 @@
+---
+import { LESSONS, TRACKS } from '../data/lessons';
+---
+
+<section class="ht-catalog not-content" aria-label="تصفح والبحث في الدروس">
+  <div class="ht-catalog__controls">
+    <label for="ht-lesson-search" class="sr-only">ابحث في الدروس</label>
+    <input
+      id="ht-lesson-search"
+      type="search"
+      class="ht-catalog__search"
+      placeholder="ابحث باسم الدرس أو التقنية (مثل: HTML، Python، Linux، Excel)…"
+      autocomplete="off"
+    />
+    <div class="ht-catalog__filters" role="group" aria-label="تصفية حسب المسار">
+      <button type="button" class="ht-filter-btn" data-filter="all" aria-pressed="true">
+        الكل ({LESSONS.length})
+      </button>
+      {TRACKS.map((track) => {
+        const count = LESSONS.filter((l) => l.trackKey === track.key).length;
+        return (
+          <button
+            type="button"
+            class="ht-filter-btn"
+            data-filter={track.key}
+            aria-pressed="false"
+          >
+            {track.icon} {track.title} ({count})
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+  <p class="ht-catalog__count" id="ht-catalog-count" aria-live="polite">
+    عرض {LESSONS.length} من أصل {LESSONS.length} درساً
+  </p>
+
+  <div class="ht-catalog__grid" id="ht-catalog-grid">
+    {LESSONS.map((lesson) => (
+      <a
+        class="ht-lesson-card"
+        href={`/articles/${lesson.slug}/`}
+        data-track={lesson.trackKey}
+        data-search={`${lesson.title} ${lesson.description} ${lesson.topic} ${lesson.level} ${lesson.keywords.join(' ')}`.toLowerCase()}
+      >
+        <div class="ht-lesson-card__top">
+          <span class="ht-badge ht-badge--track">{lesson.topic}</span>
+          <span>{lesson.level} · {lesson.readTime}</span>
+        </div>
+        <h3 class="ht-lesson-card__title">{lesson.title}</h3>
+        <p class="ht-lesson-card__desc">{lesson.description}</p>
+      </a>
+    ))}
+    <p class="ht-lesson-card__empty" id="ht-catalog-empty" hidden>
+      لم نعثر على دروس مطابقة لبحثك. جرّب كلمة أخرى أو اختر «الكل».
+    </p>
+  </div>
+</section>
+
+<script>
+  function initCatalog() {
+    const input = document.getElementById('ht-lesson-search') as HTMLInputElement | null;
+    const grid = document.getElementById('ht-catalog-grid');
+    const countEl = document.getElementById('ht-catalog-count');
+    const emptyEl = document.getElementById('ht-catalog-empty');
+    if (!input || !grid || input.dataset.initialized === 'true') return;
+    input.dataset.initialized = 'true';
+
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const cards = Array.from(grid.querySelectorAll<HTMLAnchorElement>('.ht-lesson-card'));
+    let activeTrack = 'all';
+
+    // Support URL query parameters (?q=...&track=...)
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get('q');
+    const initialTrack = params.get('track');
+    if (initialQuery) input.value = initialQuery;
+    if (initialTrack && buttons.some((b) => b.dataset.filter === initialTrack)) {
+      activeTrack = initialTrack;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === activeTrack)));
+    }
+
+    const applyFilter = () => {
+      const q = input.value.trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matchTrack = activeTrack === 'all' || card.dataset.track === activeTrack;
+        const matchQuery = !q || (card.dataset.search ?? '').includes(q);
+        const show = matchTrack && matchQuery;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = `عرض ${visible} من أصل ${cards.length} درساً`;
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visible > 0;
+      }
+    };
+
+    input.addEventListener('input', applyFilter);
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTrack = btn.dataset.filter ?? 'all';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        applyFilter();
+      });
+    });
+
+    applyFilter();
+  }
+
+  initCatalog();
+  document.addEventListener('astro:page-load', initCatalog);
+</script>

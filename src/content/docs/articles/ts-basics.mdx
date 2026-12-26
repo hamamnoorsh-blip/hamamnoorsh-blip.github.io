@@ -1,0 +1,75 @@
+---
+title: مقدمة في TypeScript وأمان الأنواع
+description: "تعرّف على TypeScript: امتداد لـ JavaScript يضيف الأنواع (Types) لاكتشاف الأخطاء مبكراً قبل تشغيل الكود."
+sidebar:
+  label: مقدمة في TypeScript
+  order: 6
+---
+
+import LessonMeta from '../../../components/LessonMeta.astro';
+import Quiz from '../../../components/Quiz.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import RelatedLessons from '../../../components/RelatedLessons.astro';
+
+<LessonMeta track="الويب والأساسيات" topic="TypeScript" level="متوسط" readTime="6 دقائق قراءة" />
+
+**TypeScript** امتداد للغة JavaScript طوّرته شركة Microsoft، يضيف **نظام الأنواع (Types)** بحيث يمكنك تحديد نوع كل متغير ومعامل وقيمة راجعة بوضوح، فيكتشف المحرر الأخطاء أثناء الكتابة قبل تشغيل البرنامج.
+
+## 1. المشكلة التي تحلّها TypeScript
+
+في JavaScript العادية قد يمرّ هذا الخطأ دون تحذير فوري:
+
+```js title="script.js"
+function add(a, b) {
+  return a + b;
+}
+
+add(5, 'عشرة'); // النتيجة غير المتوقعة: "5عشرة"
+```
+
+## 2. المثال نفسه باستخدام TypeScript
+
+```ts title="script.ts"
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+add(5, 'عشرة');
+// خطأ فوري في المحرر: Argument of type 'string' is not assignable to parameter of type 'number'.
+```
+
+## 3. تحديد أنواع المتغيرات
+
+```ts title="types.ts"
+let username: string = 'حمام';
+let age: number = 25;
+let isStudent: boolean = true;
+```
+
+:::note[التحويل إلى JavaScript]
+كما في SASS، لا يشغّل المتصفح ملفات `.ts` مباشرة؛ بل تُحوَّل إلى `.js` باستخدام المترجم `tsc` أو أدوات البناء الحديثة مثل Vite وAstro.
+:::
+
+## 4. لماذا تعتمد عليها الفرق الكبرى؟
+
+- تكتشف عدداً كبيراً من الأخطاء **قبل** وصولها إلى المستخدم.
+- تجعل الشيفرة واضحة التوثيق؛ فأي مطوّر يعرف مدخلات الدالة ومخرجاتها فوراً.
+- ترفع دقة الإكمال التلقائي (Autocomplete) داخل محررات الكود مثل VS Code.
+
+## 5. الخطوة التالية
+
+لا تحلّ TypeScript محل JavaScript، بل تبني فوقها. أتقن أولاً أساسيات **JavaScript** ثم ابدأ باستخدام TypeScript تدريجياً في مشاريعك الأكبر.
+
+<Quiz
+  id="ts-basics"
+  question="متى تكتشف TypeScript خطأ تمرير نص إلى دالة تتوقّع رقماً؟"
+  options={[
+    { label: 'أثناء الكتابة وفي مرحلة الفحص قبل تشغيل الكود', correct: true },
+    { label: 'بعد أن يُغلق المستخدم المتصفح فقط' },
+    { label: 'لا تكتشف أخطاء الأنواع إطلاقاً' },
+  ]}
+  explanation="تفحص TypeScript الأنواع سكونياً (Static Type Checking) فتنبهك فورياً داخل المحرر أو أثناء البناء."
+/>
+
+<ShareBar title="مقدمة في TypeScript وأمان الأنواع" slug="ts-basics" />
+<RelatedLessons slugs={['js-basics', 'programming-basics', 'sass-basics']} />

@@ -1,0 +1,114 @@
+---
+import { LESSONS, TRACKS } from '../data/lessons';
+
+const featuredSlugs = ['html-basics', 'css-basics', 'js-basics', 'sql-basics'];
+const featured = featuredSlugs
+  .map((s) => LESSONS.find((l) => l.slug === s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+---
+
+<div class="ht-terminal not-content" aria-label="معاينة سريعة لمحتوى المنصة">
+  <div class="ht-terminal__bar">
+    <span class="ht-terminal__dot ht-terminal__dot--r"></span>
+    <span class="ht-terminal__dot ht-terminal__dot--y"></span>
+    <span class="ht-terminal__dot ht-terminal__dot--g"></span>
+    <span class="ht-terminal__title">hamam-tech.sh</span>
+  </div>
+  <div class="ht-terminal__body">
+    <div><span class="ht-t-prompt">$</span> <span class="ht-t-cmd">hamam-tech</span> status</div>
+    <div><span class="ht-t-ok">✓</span> 16 structured Arabic lessons</div>
+    <div><span class="ht-t-ok">✓</span> 4 balanced learning tracks</div>
+    <div><span class="ht-t-ok">✓</span> Interactive quizzes &amp; copyable code</div>
+    <div><span class="ht-t-ok">✓</span> Instant search · Dark &amp; Light themes</div>
+    <div>&nbsp;</div>
+    <div><span class="ht-t-prompt">$</span> start --track web-basics</div>
+    <div class="ht-t-muted ht-t-ar" dir="rtl">» جاهز للانطلاق — ابدأ من الصفر بخطوات واضحة.</div>
+  </div>
+</div>
+
+<div class="ht-stats not-content" aria-label="أرقام المنصة">
+  <div class="ht-stat">
+    <div class="ht-stat__value">16</div>
+    <div class="ht-stat__label">درساً تعليمياً متكاملاً</div>
+  </div>
+  <div class="ht-stat">
+    <div class="ht-stat__value">4</div>
+    <div class="ht-stat__label">مسارات تعليمية متوازنة</div>
+  </div>
+  <div class="ht-stat">
+    <div class="ht-stat__value">110+</div>
+    <div class="ht-stat__label">دقيقة قراءة وتطبيق</div>
+  </div>
+  <div class="ht-stat">
+    <div class="ht-stat__value">100%</div>
+    <div class="ht-stat__label">مجاني ومفتوح المصدر</div>
+  </div>
+</div>
+
+<div class="ht-section-head not-content" id="tracks">
+  <h2>المسارات التعليمية</h2>
+  <a href="/articles/">تصفح جميع الدروس الـ 16 ←</a>
+</div>
+
+<div class="ht-tracks not-content">
+  {TRACKS.map((track) => {
+    const trackLessons = LESSONS.filter((l) => l.trackKey === track.key);
+    return (
+      <div class="ht-track-card">
+        <div class="ht-track-card__top">
+          <span class="ht-track-card__icon" aria-hidden="true">{track.icon}</span>
+          <span class="ht-track-card__count">{trackLessons.length} دروس</span>
+        </div>
+        <h3>{track.title}</h3>
+        <p>{track.description}</p>
+        <div class="ht-track-card__links">
+          {trackLessons.map((lesson) => (
+            <a href={`/articles/${lesson.slug}/`}>{lesson.topic}</a>
+          ))}
+        </div>
+      </div>
+    );
+  })}
+</div>
+
+<div class="ht-section-head not-content" id="featured">
+  <h2>ابدأ من هنا</h2>
+  <a href="/articles/programming-basics/">مقدمة قبل اختيار اللغة ←</a>
+</div>
+
+<div class="ht-catalog__grid not-content">
+  {featured.map((lesson) => (
+    <a class="ht-lesson-card" href={`/articles/${lesson.slug}/`}>
+      <div class="ht-lesson-card__top">
+        <span class="ht-badge ht-badge--track">{lesson.topic}</span>
+        <span>{lesson.level} · {lesson.readTime}</span>
+      </div>
+      <h3 class="ht-lesson-card__title">{lesson.title}</h3>
+      <p class="ht-lesson-card__desc">{lesson.description}</p>
+    </a>
+  ))}
+</div>
+
+<div class="ht-section-head not-content" id="about">
+  <h2>عن مشروع Hamam Tech</h2>
+</div>
+
+<div class="ht-about not-content">
+  <p>
+    <strong>Hamam Tech</strong> منصة تعليمية عربية مجانية ومفتوحة المصدر تهدف إلى تعليم البرمجة والتقنية بأسلوب عملي ومبسّط بعيد عن التعقيد.
+  </p>
+  <p>يضمّ كل درس من الدروس الـ 16 العناصر التالية بشكل موحّد:</p>
+  <ul>
+    <li>شرح واضح بالعربية الفصحى المبسّطة.</li>
+    <li>أمثلة كود أو أوامر عملية مع تلوين صياغة وزر نسخ فوري.</li>
+    <li>اختبار سريع تفاعلي مع توضيح الإجابة الصحيحة.</li>
+    <li>جدول محتويات جانبي، روابط مشاركة آمنة، ودروس ذات صلة.</li>
+    <li>بحث فوري شامل ووضع فاتح وداكن متوافقان مع معايير التباين.</li>
+  </ul>
+  <p>
+    يمكنك المساهمة بتصحيحات أو دروس جديدة مباشرة عبر{' '}
+    <a href="https://github.com/hamamnoorsh-blip/hamamnoorsh-blip.github.io" target="_blank" rel="noopener noreferrer">
+      مستودع المشروع على GitHub
+    </a>.
+  </p>
+</div>

@@ -1,0 +1,93 @@
+---
+title: تنسيق الصفحات باستخدام CSS
+description: "تعلّم أساسيات CSS خطوة بخطوة: طرق ربطها بصفحات HTML، بنية القواعد والمحددات (Selectors)، ومفهوم Box Model مع أمثلة عملية."
+sidebar:
+  label: أساسيات CSS
+  order: 3
+---
+
+import LessonMeta from '../../../components/LessonMeta.astro';
+import Quiz from '../../../components/Quiz.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import RelatedLessons from '../../../components/RelatedLessons.astro';
+
+<LessonMeta track="الويب والأساسيات" topic="CSS" level="مبتدئ" readTime="7 دقائق قراءة" />
+
+بعد أن تعلمت بناء هيكل الصفحة باستخدام **HTML**، تأتي **CSS** (Cascading Style Sheets) لتضيف الألوان، والخطوط، والمسافات، والتخطيط المتجاوب الذي يعمل بسلاسة على الحاسوب والهاتف.
+
+## 1. ربط ملف CSS بصفحة HTML
+
+أفضل طريقة في المشاريع الحقيقية هي فصل التنسيق في ملف خارجي باسم `style.css` ثم ربطه داخل وسم `<head>`:
+
+```html title="index.html"
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+```
+
+:::tip[لماذا نفضّل الملف الخارجي؟]
+يفصل الملف الخارجي بين **الهيكل (HTML)** و**الشكل (CSS)**، مما يجعل الكود أنظف ويسمح بتعديل تصميم الموقع بالكامل من مكان واحد.
+:::
+
+## 2. بنية قاعدة CSS الأساسية
+
+تتكوّن كل قاعدة تنسيق من ثلاثة عناصر رئيسية:
+
+```css title="style.css"
+h1 {
+  color: #0369a1;
+  font-size: 2rem;
+}
+```
+
+- **المحدّد (Selector):** `h1` ويحدّد العنصر الذي ستُطبّق عليه التنسيقات.
+- **الخاصية (Property):** `color` أو `font-size` وتحدّد الجانب المراد تغييره.
+- **القيمة (Value):** `#0369a1` أو `2rem` وتحدّد مقدار التغيير.
+
+## 3. أشهر أنواع المحدّدات (Selectors)
+
+```css title="selectors.css"
+/* محدّد الوسم */
+p {
+  line-height: 1.8;
+}
+
+/* محدّد الصنف (Class) — الأكثر استخداماً */
+.card {
+  background: #f8fafc;
+  padding: 1.25rem;
+}
+
+/* محدّد المعرّف الفريد (ID) */
+#main-title {
+  font-weight: 800;
+}
+```
+
+## 4. نموذج الصندوق (Box Model)
+
+يتعامل المتصفح مع كل عنصر داخل الصفحة كصندوق يتكوّن من أربع طبقات من الداخل إلى الخارج:
+
+1. **Content:** المحتوى نفسه (نص أو صورة).
+2. **Padding:** المسافة الداخلية بين المحتوى والحدود.
+3. **Border:** الإطار المحيط بالعنصر.
+4. **Margin:** المسافة الخارجية التي تفصل العنصر عمّا حوله.
+
+## 5. الخطوة التالية
+
+بعد إتقان المحدّدات وBox Model، انتقل إلى **Flexbox** و**CSS Grid** لبناء تخطيطات متجاوبة احترافية، أو استكشف درس **SASS** لكتابة CSS أكثر تنظيماً.
+
+<Quiz
+  id="css-basics"
+  question="ما الفرق بين الخاصيتين Padding و Margin في نموذج الصندوق؟"
+  options={[
+    { label: 'Padding مسافة داخلية، بينما Margin مسافة خارجية', correct: true },
+    { label: 'كلاهما يؤدّي الوظيفة نفسها تماماً' },
+    { label: 'Margin مسافة داخلية فقط' },
+  ]}
+  explanation="تضيف Padding فراغاً داخل حدود العنصر حول محتواه، أما Margin فتضيف فراغاً خارج الحدود لفصل العنصر عن غيره."
+/>
+
+<ShareBar title="تنسيق الصفحات باستخدام CSS" slug="css-basics" />
+<RelatedLessons slugs={['html-basics', 'sass-basics', 'js-basics']} />

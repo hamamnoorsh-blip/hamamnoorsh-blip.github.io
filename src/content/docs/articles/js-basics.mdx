@@ -1,0 +1,90 @@
+---
+title: مقدمة في JavaScript والتفاعل
+description: "تعرّف على JavaScript لإضافة التفاعل إلى صفحات الويب: المتغيرات، الدوال، والتعامل مع عناصر HTML عبر DOM."
+sidebar:
+  label: مقدمة في JavaScript
+  order: 5
+---
+
+import LessonMeta from '../../../components/LessonMeta.astro';
+import Quiz from '../../../components/Quiz.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import RelatedLessons from '../../../components/RelatedLessons.astro';
+
+<LessonMeta track="الويب والأساسيات" topic="JavaScript" level="مبتدئ" readTime="7 دقائق قراءة" />
+
+تبني **HTML** الهيكل، وتنسّق **CSS** المظهر، بينما تضيف **JavaScript** **التفاعل الحقيقي**: الاستجابة لنقرة زر، والتحقق من النماذج، وإظهار العناصر أو إخفاؤها، وجلب البيانات دون إعادة تحميل الصفحة.
+
+## 1. ربط JavaScript بصفحة HTML
+
+يُفضّل وضع وسم `<script>` قبل إغلاق `</body>` (أو استخدام السمة `defer`) لضمان تحميل عناصر HTML قبل تنفيذ الشيفرة:
+
+```html title="index.html"
+<body>
+  <!-- محتوى الصفحة -->
+  <script src="script.js"></script>
+</body>
+```
+
+## 2. المتغيرات (Variables)
+
+```js title="variables.js"
+let name = 'حمام';
+const age = 25;
+
+console.log(`مرحباً ${name}`);
+```
+
+- `let` لمتغيّر قد تتغير قيمته لاحقاً.
+- `const` لقيمة ثابتة لا يُعاد إسنادها.
+- `console.log()` لطباعة القيم في أدوات المطوّر (Developer Tools).
+
+## 3. الدوال (Functions)
+
+```js title="functions.js"
+function greet(person) {
+  return `أهلاً ${person}!`;
+}
+
+console.log(greet('حمام')); // أهلاً حمام!
+```
+
+## 4. التعامل مع عناصر الصفحة (DOM)
+
+يتيح لك كائن `document` الوصول إلى أي عنصر في الصفحة وتعديل محتواه أو الاستجابة للأحداث:
+
+```html title="index.html"
+<button id="myBtn">اضغط هنا</button>
+<p id="msg"></p>
+```
+
+```js title="script.js"
+const btn = document.getElementById('myBtn');
+const msg = document.getElementById('msg');
+
+btn.addEventListener('click', () => {
+  msg.textContent = 'تم الضغط على الزر!';
+});
+```
+
+:::tip[فكرة جوهرية]
+كائن `document` هو بوابتك إلى عناصر HTML داخل JavaScript، وأي تغيير تفاعلي تراه في المواقع الحديثة يمرّ عبره.
+:::
+
+## 5. الخطوة التالية
+
+تعلّم الشروط والحلقات والتعامل مع النماذج (Forms) وجلب البيانات عبر `fetch`، وعندها ستصبح جاهزاً للانتقال إلى **TypeScript** أو أطر الواجهات مثل React وAstro.
+
+<Quiz
+  id="js-basics"
+  question="ما الكلمة المفتاحية المناسبة لتعريف قيمة ثابتة في JavaScript لا تتغيّر إعادة إسنادها؟"
+  options={[
+    { label: 'let' },
+    { label: 'const', correct: true },
+    { label: 'function' },
+  ]}
+  explanation="تُستخدم const للقيم الثابتة، بينما تُستخدم let للمتغيرات التي ستتغير قيمتها لاحقاً."
+/>
+
+<ShareBar title="مقدمة في JavaScript والتفاعل" slug="js-basics" />
+<RelatedLessons slugs={['ts-basics', 'html-basics', 'css-basics']} />

@@ -1,0 +1,63 @@
+---
+title: دليل Linux للمبتدئين
+description: تعرّف على Linux وتوزيعاته وأهم أوامر الطرفية الأساسية وتثبيت البرامج بأمان عبر مدير الحزم apt.
+sidebar:
+  label: دليل Linux
+  order: 11
+---
+
+import LessonMeta from '../../../components/LessonMeta.astro';
+import Quiz from '../../../components/Quiz.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import RelatedLessons from '../../../components/RelatedLessons.astro';
+
+<LessonMeta track="الطرفية والأنظمة المفتوحة" topic="Linux" level="مبتدئ" readTime="8 دقائق قراءة" />
+
+**Linux** نظام تشغيل قوي ومفتوح المصدر وليس معقّداً كما يعتقد الكثيرون. في هذا الدرس ستفهم فكرة التوزيعات، وتتعرّف على أوامر الطرفية الأساسية التي تمنحك ثقة في التنقل وإدارة الملفات.
+
+## 1. ما هو Linux؟
+
+Linux هو **نواة نظام تشغيل (Kernel)** تُستخدم داخل توزيعات جاهزة مثل **Ubuntu** و**Linux Mint** و**Fedora**. تجمع التوزيعة النواة مع الأدوات وواجهة الاستخدام لتعطيك نظاماً متكاملاً للعمل والتعلم.
+
+## 2. أوامر الطرفية الأساسية
+
+افتح نافذة **Terminal** وجرّب الأوامر التالية (تذكّر أن Linux حسّاس لحالة الأحرف الكبيرة والصغيرة):
+
+```bash title="basics.sh"
+pwd             # عرض مسار المجلد الحالي
+ls -la          # عرض الملفات والمجلدات مع التفاصيل
+mkdir projects  # إنشاء مجلد جديد
+cd projects     # الدخول إلى المجلد
+man ls          # فتح دليل المساعدة لأي أمر
+```
+
+## 3. تثبيت البرامج بأمان
+
+في توزيعات Ubuntu وDebian نستخدم مدير الحزم `apt` لتثبيت البرامج من المستودعات الرسمية:
+
+```bash title="packages.sh"
+sudo apt update
+sudo apt install git curl
+```
+
+:::caution[قاعدة أمان]
+اقرأ دائماً مصدر أي أمر أو سكربت قبل نسخه ولصقه في الطرفية، خصوصاً الأوامر التي تبدأ بـ `sudo`.
+:::
+
+## 4. الخطوة التالية
+
+ابدأ بإتقان إدارة الملفات والصلاحيات (`chmod`)، ثم انتقل إلى العمليات والشبكات وكتابة سكريبتات Bash بسيطة. لا تحاول حفظ كل الأوامر؛ استخدم `man` كلما احتجت تذكيراً.
+
+<Quiz
+  id="linux-basics"
+  question="أي أمر في Linux يعرض لك المسار الكامل للمجلد الحالي الذي تعمل داخله؟"
+  options={[
+    { label: 'pwd', correct: true },
+    { label: 'mkdir' },
+    { label: 'cd' },
+  ]}
+  explanation="اختصار pwd يعني Print Working Directory ويعرض المسار الكامل للمجلد الحالي."
+/>
+
+<ShareBar title="دليل Linux للمبتدئين" slug="linux-basics" />
+<RelatedLessons slugs={['termux-basics', 'digital-security', 'cpp-basics']} />

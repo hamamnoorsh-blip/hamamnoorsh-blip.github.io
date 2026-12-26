@@ -1,0 +1,63 @@
+---
+title: Termux للمبتدئين على أندرويد
+description: استخدم هاتف Android كبيئة تعلم عملية عبر طرفية Linux آمنة دون الحاجة إلى صلاحيات Root.
+sidebar:
+  label: Termux للمبتدئين
+  order: 12
+---
+
+import LessonMeta from '../../../components/LessonMeta.astro';
+import Quiz from '../../../components/Quiz.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import RelatedLessons from '../../../components/RelatedLessons.astro';
+
+<LessonMeta track="الطرفية والأنظمة المفتوحة" topic="Termux" level="مبتدئ" readTime="8 دقائق قراءة" />
+
+يمنحك تطبيق **Termux** طرفية Linux حقيقية على هاتف Android، ما يتيح لك تعلّم الأوامر وتشغيل أدوات خفيفة مثل Python وGit دون الحاجة إلى صلاحيات Root.
+
+## 1. التجهيز الأول الآمن
+
+حمّل Termux من مصدر موثوق مثل **F-Droid** أو صفحة GitHub الرسمية، ثم نفّذ التحديث الأولي:
+
+```bash title="setup.sh"
+pkg update
+pkg upgrade
+```
+
+## 2. الوصول إلى ملفات الهاتف
+
+لتتمكّن من الوصول إلى مجلدات التنزيلات والصور وفق الصلاحيات الرسمية للنظام، نفّذ:
+
+```bash title="storage.sh"
+termux-setup-storage
+ls ~/storage
+```
+
+## 3. أدوات أساسية للتعلّم والبرمجة
+
+```bash title="tools.sh"
+pkg install git nano python
+pwd       # عرض المجلد الحالي
+ls        # استعراض الملفات
+clear     # تنظيف الشاشة
+```
+
+## 4. قواعد الأمان في Termux
+
+- لا تشغّل أي سكربت لا تفهم ما يفعله داخل جهازك.
+- لا تمنح التطبيق صلاحيات أكثر من حاجتك الفعلية.
+- لا تحفظ كلمات المرور أو المفاتيح السرية في ملفات نصية مكشوفة.
+
+<Quiz
+  id="termux-basics"
+  question="ما الأمر المستخدم لربط Termux بمساحة التخزين المشتركة في هاتف Android؟"
+  options={[
+    { label: 'termux-setup-storage', correct: true },
+    { label: 'clear' },
+    { label: 'pkg upgrade' },
+  ]}
+  explanation="يطلب أمر termux-setup-storage إذن الوصول الرسمي وينشئ مجلد ~/storage داخل Termux."
+/>
+
+<ShareBar title="Termux للمبتدئين على أندرويد" slug="termux-basics" />
+<RelatedLessons slugs={['linux-basics', 'python-basics', 'phone-maintenance']} />

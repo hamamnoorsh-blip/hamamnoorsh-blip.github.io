@@ -1,0 +1,18 @@
+---
+interface Props {
+  track: string;
+  level: 'مبتدئ' | 'متوسط';
+  readTime: string;
+  topic: string;
+}
+
+const { track, level, readTime, topic } = Astro.props;
+const levelClass = level === 'مبتدئ' ? 'ht-badge--easy' : 'ht-badge--medium';
+---
+
+<div class="ht-meta not-content" role="list" aria-label="بيانات الدرس">
+  <span class="ht-badge ht-badge--track" role="listitem">{track}</span>
+  <span class="ht-badge" role="listitem">{topic}</span>
+  <span class={`ht-badge ${levelClass}`} role="listitem">المستوى: {level}</span>
+  <span role="listitem">⏱ {readTime}</span>
+</div>
