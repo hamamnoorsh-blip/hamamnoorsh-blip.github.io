@@ -1,0 +1,73 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+}
+
+const { title, slug } = Astro.props;
+const url = `https://hamamnoorsh-blip.github.io/articles/${slug}/`;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(`${title} — Hamam Tech`);
+---
+
+<div class="ht-share not-content" aria-label="مشاركة الدرس">
+  <span class="ht-share__label">شارك الدرس:</span>
+  <button
+    type="button"
+    class="ht-share__btn"
+    data-copy-link={url}
+    aria-live="polite"
+  >
+    نسخ الرابط
+  </button>
+  <a
+    class="ht-share__btn"
+    href={`https://x.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    منصة X
+  </a>
+  <a
+    class="ht-share__btn"
+    href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    واتساب
+  </a>
+  <a
+    class="ht-share__btn"
+    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    LinkedIn
+  </a>
+</div>
+
+<script>
+  function initShare() {
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((btn) => {
+      if (btn.dataset.initialized === 'true') return;
+      btn.dataset.initialized = 'true';
+      const defaultText = btn.textContent?.trim() || 'نسخ الرابط';
+
+      btn.addEventListener('click', async () => {
+        const targetUrl = btn.dataset.copyLink ?? window.location.href;
+        try {
+          await navigator.clipboard.writeText(targetUrl);
+          btn.textContent = 'تم نسخ الرابط';
+        } catch {
+          btn.textContent = 'تعذّر النسخ';
+        }
+        window.setTimeout(() => {
+          btn.textContent = defaultText;
+        }, 2000);
+      });
+    });
+  }
+
+  initShare();
+  document.addEventListener('astro:page-load', initShare);
+</script>

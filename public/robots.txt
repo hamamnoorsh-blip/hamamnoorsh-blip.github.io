@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hamamnoorsh-blip.github.io/sitemap-index.xml

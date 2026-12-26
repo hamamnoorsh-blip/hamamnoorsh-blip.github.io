@@ -1,0 +1,95 @@
+---
+title: مقدمة في SQL وقواعد البيانات
+description: "تعلّم أساسيات SQL: كيف تُخزّن البيانات في جداول وكيف تكتب أول استعلامات SELECT وWHERE وORDER BY وINSERT وUPDATE."
+sidebar:
+  label: مقدمة في SQL
+  order: 9
+---
+
+import LessonMeta from '../../../components/LessonMeta.astro';
+import Quiz from '../../../components/Quiz.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import RelatedLessons from '../../../components/RelatedLessons.astro';
+
+<LessonMeta track="البرمجة الخلفية والأنظمة" topic="SQL" level="مبتدئ" readTime="7 دقائق قراءة" />
+
+**SQL** (Structured Query Language) لغة مخصصة للتعامل مع **قواعد البيانات**: تخزين البيانات، واسترجاعها، وتعديلها، وحذفها. معظم المواقع والتطبيقات التي تضمّ مستخدمين أو منتجات أو طلبات تعتمد على SQL في الخلفية.
+
+## 1. كيف تُخزّن البيانات؟
+
+تتكون قاعدة البيانات العلائقية من **جداول (Tables)** تشبه جداول البيانات في صفوفها وأعمدتها:
+
+| id | name | age |
+|---|---|---|
+| 1 | حمام | 25 |
+| 2 | سارة | 30 |
+| 3 | محمد | 22 |
+
+كل عمود يمثّل نوع بيانات محدداً، وكل صف يمثّل سجلاً واحداً كاملاً.
+
+## 2. أول استعلام: SELECT
+
+```sql title="select-all.sql"
+SELECT * FROM users;
+```
+
+يجلب هذا الاستعلام **جميع** الأعمدة (`*`) والصفوف من جدول `users`.
+
+## 3. تحديد أعمدة معيّنة
+
+```sql title="select-columns.sql"
+SELECT name, age FROM users;
+```
+
+## 4. التصفية بشرط: WHERE
+
+```sql title="where.sql"
+SELECT * FROM users
+WHERE age > 23;
+```
+
+يُعيد هذا الاستعلام صفّي «حمام» و«سارة» فقط لأن عمرهما أكبر من 23.
+
+## 5. الترتيب: ORDER BY
+
+```sql title="order.sql"
+SELECT * FROM users
+ORDER BY age DESC;
+```
+
+تُستخدم `DESC` للترتيب التنازلي (الأكبر أولاً)، و`ASC` للترتيب التصاعدي (وهو الافتراضي).
+
+## 6. إضافة البيانات وتعديلها
+
+```sql title="mutate.sql"
+-- إضافة سجل جديد
+INSERT INTO users (name, age)
+VALUES ('ليلى', 28);
+
+-- تعديل سجل موجود
+UPDATE users
+SET age = 26
+WHERE name = 'حمام';
+```
+
+:::danger[تحذير مهم]
+إذا نسيت كتابة شرط `WHERE` مع الأمر `UPDATE` أو `DELETE`، فسيُطبّق التعديل أو الحذف على **جميع صفوف الجدول**. تحقّق دائماً من شرط `WHERE` قبل التنفيذ.
+:::
+
+## 7. الخطوة التالية
+
+تعلّم بعد ذلك **الربط بين الجداول (JOIN)** مثل ربط جدول `users` بجدول `orders`، وهو الأساس لبناء تطبيقات حقيقية متكاملة مع PHP أو Python.
+
+<Quiz
+  id="sql-basics"
+  question="ماذا يحدث إذا نفّذت أمر DELETE FROM users دون إضافة شرط WHERE؟"
+  options={[
+    { label: 'يُحذف آخر صف فقط في الجدول' },
+    { label: 'تُحذف جميع الصفوف الموجودة في جدول users', correct: true },
+    { label: 'يرفض SQL تنفيذ الأمر تلقائياً في كل الحالات' },
+  ]}
+  explanation="بدون شرط WHERE ينطبّق الأمر DELETE أو UPDATE على كل السجلات في الجدول."
+/>
+
+<ShareBar title="مقدمة في SQL وقواعد البيانات" slug="sql-basics" />
+<RelatedLessons slugs={['php-basics', 'excel-basics', 'python-basics']} />

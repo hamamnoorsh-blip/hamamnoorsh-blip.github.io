@@ -1,0 +1,73 @@
+---
+title: مقدمة في ++C والأداء العالي
+description: "تعرّف على ++C: لغة برمجة تجميعية قوية وسريعة تُستخدم في الألعاب والأنظمة، مع أول برنامج Hello World."
+sidebar:
+  label: مقدمة في ++C
+  order: 10
+---
+
+import LessonMeta from '../../../components/LessonMeta.astro';
+import Quiz from '../../../components/Quiz.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import RelatedLessons from '../../../components/RelatedLessons.astro';
+
+<LessonMeta track="البرمجة الخلفية والأنظمة" topic="C++" level="متوسط" readTime="6 دقائق قراءة" />
+
+تُعدّ **++C** من أقوى لغات البرمجة وأسرعها، وتُستخدم في محركات الألعاب (مثل Unreal Engine)، وأنظمة التشغيل، والتطبيقات التي تتطلب كفاءة عالية. وهي لغة **تجميعية (Compiled)** تتحوّل إلى تعليمات آلية تعمل مباشرة على الجهاز.
+
+## 1. الفرق بينها وبين JavaScript
+
+تُفسَّر JavaScript داخل المتصفح أثناء التشغيل، أما **++C** فتحتاج إلى **ترجمة (Compile)** إلى ملف تنفيذي قبل التشغيل، وهو ما يمنحها أداءً فائقاً وتحكماً دقيقاً في الذاكرة.
+
+## 2. أول برنامج: Hello World
+
+```cpp title="main.cpp"
+// تضمين مكتبة الإدخال والإخراج
+#include <iostream>
+
+int main() {
+    std::cout << "مرحباً بالعالم!" << std::endl;
+    return 0;
+}
+```
+
+- `#include <iostream>` يستورد أدوات الإدخال والطباعة.
+- `int main()` هي نقطة البداية الإلزامية في كل برنامج ++C.
+- `std::cout <<` يطبع النص على الشاشة.
+- `return 0;` يُخبر النظام بأن البرنامج انتهى بنجاح.
+
+## 3. المتغيرات وأنواع البيانات
+
+تُلزمك ++C بتحديد نوع كل متغيّر بوضوح:
+
+```cpp title="types.cpp"
+int age = 25;         // عدد صحيح
+double price = 19.99; // عدد عشري
+char grade = 'A';     // حرف واحد
+bool isReady = true;  // قيمة منطقية
+```
+
+:::tip[التشغيل داخل Termux]
+يمكنك تثبيت مترجم `clang` داخل Termux ثم ترجمة ملفك وتشغيله مباشرة:
+`pkg install clang && clang++ main.cpp -o app && ./app`
+:::
+
+## 4. لماذا تتعلّم ++C؟
+
+- تمنحك فهماً أعمق لطريقة عمل الذاكرة والأداء داخل الحاسوب.
+- تُعدّ أساساً ممتازاً لمجال تطوير الألعاب والأنظمة المدمجة.
+- تعوّدك على الانضباط الصارم في التعامل مع الأنواع والموارد.
+
+<Quiz
+  id="cpp-basics"
+  question="ما اسم الدالة التي يبدأ منها تنفيذ أي برنامج ++C؟"
+  options={[
+    { label: 'start()' },
+    { label: 'main()', correct: true },
+    { label: 'print()' },
+  ]}
+  explanation="الدالة main() هي نقطة الدخول الرسمية التي يبدأ نظام التشغيل من عندها تنفيذ برنامج ++C."
+/>
+
+<ShareBar title="مقدمة في ++C والأداء العالي" slug="cpp-basics" />
+<RelatedLessons slugs={['programming-basics', 'linux-basics', 'python-basics']} />

@@ -1,0 +1,77 @@
+---
+title: مقدمة في PHP وبرمجة الخادم
+description: "تعرّف على PHP: لغة برمجة تعمل على الخادم لتوليد صفحات ديناميكية وتشغيل ملايين المواقع مثل ووردبريس."
+sidebar:
+  label: مقدمة في PHP
+  order: 8
+---
+
+import LessonMeta from '../../../components/LessonMeta.astro';
+import Quiz from '../../../components/Quiz.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import RelatedLessons from '../../../components/RelatedLessons.astro';
+
+<LessonMeta track="البرمجة الخلفية والأنظمة" topic="PHP" level="مبتدئ" readTime="6 دقائق قراءة" />
+
+تعمل تقنيات HTML وCSS وJavaScript في **متصفح الزائر**، أما **PHP** فتعمل على **الخادم (Server)** لتجهيز الصفحة وإرسال النتيجة النهائية إلى المتصفح. ولهذا تُشغّل PHP نسبة ضخمة من مواقع الويب، ومن أبرزها منصة ووردبريس.
+
+## 1. كيف تعمل PHP؟
+
+1. يطلب المتصفح الصفحة من الخادم.
+2. ينفّذ الخادم شيفرة PHP (مثل جلب بيانات من قاعدة بيانات).
+3. تُنتج PHP صفحة HTML عادية بالنتيجة.
+4. يستلم المتصفح ملف HTML ويعرضه دون أن يرى شيفرة PHP الأصلية.
+
+## 2. أول ملف PHP
+
+```php title="index.php"
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<body>
+  <?php
+    $name = 'حمام';
+    echo 'مرحباً ' . $name;
+  ?>
+</body>
+</html>
+```
+
+- تبدأ جميع المتغيرات في PHP بعلامة `$`.
+- تُستخدم `echo` لطباعة النصوص أو القيم في مخرجات الصفحة.
+- تُستخدم النقطة `.` لدمج النصوص معاً (Concatenation).
+
+## 3. الشروط في PHP
+
+```php title="condition.php"
+<?php
+  $age = 20;
+
+  if ($age >= 18) {
+      echo 'بالغ';
+  } else {
+      echo 'قاصر';
+  }
+?>
+```
+
+:::caution[بيئة التشغيل]
+لا يستطيع المتصفح وحده تشغيل ملفات `.php` كما يفعل مع HTML؛ لذلك ستحتاج إلى خادم محلي مثل **XAMPP** أو تشغيل الخادم المدمج بأمر `php -S localhost:8000`.
+:::
+
+## 4. الخطوة التالية
+
+الخطوة الطبيعية التالية هي ربط PHP مع **قواعد البيانات** (مثل MySQL)؛ اقرأ درس **SQL** لتفهم كيفية استرجاع البيانات وتعديلها بأمان.
+
+<Quiz
+  id="php-basics"
+  question="أين تُنفَّذ شيفرة PHP عند زيارة موقع ويب مبني بها؟"
+  options={[
+    { label: 'داخل متصفح الزائر مثل ملفات CSS' },
+    { label: 'على الخادم (Server) قبل إرسال صفحة HTML للمتصفح', correct: true },
+    { label: 'داخل محرر الصور على الهاتف' },
+  ]}
+  explanation="تعمل PHP على الخادم وتعالج البيانات ثم تُرسل النتيجة كصفحة HTML جاهزة إلى المتصفح."
+/>
+
+<ShareBar title="مقدمة في PHP وبرمجة الخادم" slug="php-basics" />
+<RelatedLessons slugs={['sql-basics', 'html-basics', 'python-basics']} />

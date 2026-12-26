@@ -1,0 +1,85 @@
+---
+title: مقدمة في SASS لتنظيم CSS
+description: تعرّف على SASS بوصفها امتداداً لـ CSS يضيف المتغيرات والتداخل والملفات الجزئية لتصبح أنماطك أسرع وأكثر تنظيماً.
+sidebar:
+  label: مقدمة في SASS
+  order: 4
+---
+
+import LessonMeta from '../../../components/LessonMeta.astro';
+import Quiz from '../../../components/Quiz.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import RelatedLessons from '../../../components/RelatedLessons.astro';
+
+<LessonMeta track="الويب والأساسيات" topic="SASS" level="متوسط" readTime="6 دقائق قراءة" />
+
+**SASS** (Syntactically Awesome Style Sheets) ليست بديلاً عن CSS بل **امتداداً** لها؛ تكتب فيها تنسيقات شبيهة بـ CSS مع قدرات إضافية تسهّل إدارة المشاريع الكبيرة، ثم تُترجَم (Compile) في النهاية إلى ملف CSS عادي يفهمه المتصفح.
+
+## 1. لماذا نحتاج SASS؟
+
+في المشاريع الكبيرة تتكرر الألوان والمسافات والقواعد عبر ملفات كثيرة. توفّر لك SASS أدوات مثل المتغيرات، والتداخل، وتقسيم الملفات بحيث يصبح التعديل أسرع وأقل عرضة للأخطاء.
+
+## 2. المتغيرات (Variables)
+
+عرّف اللون أو المسافة مرة واحدة ثم استخدمهما أينما تشاء:
+
+```scss title="variables.scss"
+$primary-color: #f5b942;
+$spacing: 16px;
+
+.btn {
+  background: $primary-color;
+  padding: $spacing;
+}
+```
+
+## 3. التداخل (Nesting)
+
+بدلاً من تكرار اسم العنصر الأب في كل سطر، يمكنك تنظيم القواعد الفرعية داخله مباشرة:
+
+```scss title="card.scss"
+.card {
+  padding: 20px;
+
+  h3 {
+    color: $primary-color;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+```
+
+يُنتج هذا الكود تلقائياً المحدّدات `.card h3` و`.card:hover` في ملف CSS النهائي.
+
+## 4. الملفات الجزئية (Partials)
+
+قسّم تنسيقاتك إلى ملفات صغيرة مرتبة (مثل `_colors.scss` و`_buttons.scss`) ثم استوردها داخل ملف رئيسي:
+
+```scss title="main.scss"
+@use 'colors';
+@use 'buttons';
+```
+
+:::caution[ملاحظة مهمة]
+لا يفهم المتصفح ملفات `.scss` مباشرة؛ يجب تحويلها إلى ملف `.css` باستخدام أداة مثل `sass` أو عبر أداة بناء مثل Vite أو Astro.
+:::
+
+## 5. الخطوة التالية
+
+أتقن أولاً أساسيات **CSS** (خصوصاً Flexbox وGrid ومتغيرات CSS الحديثة)، وعندها ستمنحك **SASS** سرعة وتنظيماً رائعاً في المشاريع متعددة الصفحات.
+
+<Quiz
+  id="sass-basics"
+  question="هل يستطيع المتصفح قراءة ملفات .scss مباشرة دون خطوة بناء؟"
+  options={[
+    { label: 'نعم، جميع المتصفحات الحديثة تقرأها مباشرة' },
+    { label: 'لا، يجب ترجمتها (Compile) إلى ملفات .css عادية أولاً', correct: true },
+    { label: 'تعمل على الهواتف فقط دون الحاسوب' },
+  ]}
+  explanation="المتصفح يفهم CSS فقط، لذلك تُحوَّل ملفات SASS/SCSS إلى CSS قبل النشر."
+/>
+
+<ShareBar title="مقدمة في SASS لتنظيم CSS" slug="sass-basics" />
+<RelatedLessons slugs={['css-basics', 'html-basics', 'ts-basics']} />

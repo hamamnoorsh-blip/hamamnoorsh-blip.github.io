@@ -1,0 +1,27 @@
+---
+import { LESSONS } from '../data/lessons';
+
+interface Props {
+  slugs: string[];
+}
+
+const { slugs } = Astro.props;
+const items = slugs
+  .map((s) => LESSONS.find((l) => l.slug === s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+---
+
+{items.length > 0 && (
+  <aside class="ht-related not-content" aria-label="دروس مقترحة للمتابعة">
+    <h3 class="ht-related__title">دروس ذات صلة</h3>
+    <div class="ht-related__grid">
+      {items.map((lesson) => (
+        <a class="ht-related__card" href={`/articles/${lesson.slug}/`}>
+          <span class="ht-related__track">{lesson.topic} · {lesson.readTime}</span>
+          <span class="ht-related__name">{lesson.title}</span>
+          <span class="ht-related__desc">{lesson.description}</span>
+        </a>
+      ))}
+    </div>
+  </aside>
+)}

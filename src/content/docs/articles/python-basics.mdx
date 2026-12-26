@@ -1,0 +1,85 @@
+---
+title: مقدمة في Python للمبتدئين
+description: "تعرّف على Python: لغة برمجة سهلة وقوية تُستخدم في الذكاء الاصطناعي وتحليل البيانات والأتمتة، مع أول أمثلة عملية."
+sidebar:
+  label: مقدمة في Python
+  order: 7
+---
+
+import LessonMeta from '../../../components/LessonMeta.astro';
+import Quiz from '../../../components/Quiz.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import RelatedLessons from '../../../components/RelatedLessons.astro';
+
+<LessonMeta track="البرمجة الخلفية والأنظمة" topic="Python" level="مبتدئ" readTime="6 دقائق قراءة" />
+
+تُعدّ **Python** من أشهر لغات البرمجة وأكثرها وضوحاً في القراءة؛ إذ يقترب أسلوبها من اللغة الإنجليزية اليومية. وتُستخدم على نطاق واسع في الذكاء الاصطناعي، وتحليل البيانات، والأتمتة (Automation)، وتطوير الويب.
+
+## 1. أول برنامج: Hello World
+
+```python title="hello.py"
+print('مرحباً بالعالم!')
+```
+
+سطر واحد فقط يكفي لإخراج أول رسالة، دون الحاجة إلى تعريف دالة `main()` أو أقواس متعرّجة.
+
+## 2. المتغيرات
+
+تستنتج Python نوع المتغير تلقائياً عند إسناد القيمة:
+
+```python title="variables.py"
+name = 'حمام'
+age = 25
+is_student = True
+
+print(f'الاسم: {name}, العمر: {age}')
+```
+
+## 3. الشروط والمسافة البادئة
+
+```python title="conditions.py"
+age = 20
+
+if age >= 18:
+    print('بالغ')
+else:
+    print('قاصر')
+```
+
+:::note[انتبه للمسافة البادئة (Indentation)]
+لا تستخدم Python الأقواس `{ }` لتحديد حدود الشروط والحلقات، بل تعتمد على **المسافة البادئة** (عادة 4 مسافات)؛ فهي جزء أساسي من بنية اللغة وليست مجرد تنسيق شكلي.
+:::
+
+## 4. الحلقات (Loops)
+
+```python title="loops.py"
+fruits = ['تفاح', 'موز', 'عنب']
+
+for fruit in fruits:
+    print(fruit)
+```
+
+## 5. تشغيلها من Termux على الهاتف
+
+```bash title="termux"
+pkg install python
+python hello.py
+```
+
+## 6. الخطوة التالية
+
+بعد إتقان الأساسيات، يمكنك التخصّص في المسار الذي يستهويك: تحليل البيانات، أو الذكاء الاصطناعي، أو تطوير الويب الخلفي، أو كتابة سكريبتات أتمتة يومية.
+
+<Quiz
+  id="python-basics"
+  question="كيف تحدّد لغة Python الكود الذي ينتمي إلى جملة if أو حلقة for؟"
+  options={[
+    { label: 'باستخدام الأقواس المتعرجة { }' },
+    { label: 'باستخدام المسافة البادئة (Indentation)', correct: true },
+    { label: 'بإضافة فاصلة منقوطة في نهاية كل سطر' },
+  ]}
+  explanation="تعتمد Python على المسافة البادئة الموحّدة لتحديد الكتل البرمجية، مما يجعل قراءة الكود واضحة ونظيفة."
+/>
+
+<ShareBar title="مقدمة في Python للمبتدئين" slug="python-basics" />
+<RelatedLessons slugs={['programming-basics', 'termux-basics', 'sql-basics']} />
